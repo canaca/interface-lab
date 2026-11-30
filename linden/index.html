@@ -133,6 +133,16 @@ ul.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
   .scroll{max-height:none}
   .wrap{padding-inline:14px}
 }
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -167,7 +177,7 @@ ul.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
   </div>
   <div class="lay">
     <section class="card" aria-labelledby="listHead">
-      <h2 id="listHead">Morning book <i id="count">—</i></h2>
+      <h2 id="listHead">Morning book <i id="count">0</i></h2>
       <div class="filters">
         <input id="q" type="search" placeholder="Search clients" aria-label="Search clients" autocomplete="off">
         <select id="fAdvisor" aria-label="Advisor">
@@ -319,10 +329,10 @@ function counts(){
 }
 function paintKpis(){
   const n=D==="loading"?null:D==="empty"?{today:0,overdue:0,waiting:0,clear:0}:counts();
-  $("nToday").textContent=n?n.today:"—";
-  $("nOver").textContent=n?n.overdue:"—";
-  $("nWait").textContent=n?n.waiting:"—";
-  $("nClear").textContent=n?n.clear:"—";
+  $("nToday").textContent=n?n.today:"...";
+  $("nOver").textContent=n?n.overdue:"...";
+  $("nWait").textContent=n?n.waiting:"...";
+  $("nClear").textContent=n?n.clear:"...";
   document.querySelectorAll("[data-queue]").forEach(b=>{
     const on=D==="live"||D==="saveerr"?S.queue===b.dataset.queue:false;
     b.classList.toggle("on",on);
@@ -430,7 +440,7 @@ function render(){paintKpis();paintList();paintDetail();
 function summary(){
   const rows=view();
   const lines=rows.map(c=>"- "+c.n+" · "+badge(c)[1]+" · "+c.advisor+" · "+c.occasion+" · "+nextLine(c));
-  return ["Linden client book · sample data · October 2026 concept","Fictional boutique. Nothing was sent.","Showing "+rows.length+" of "+S.clients.length+". Advisor="+S.advisor+", queue="+S.queue+", search="+(S.q||"—")+".",...lines].join("\n");
+  return ["Linden client book · sample data · October 2026 concept","Fictional boutique. Nothing was sent.","Showing "+rows.length+" of "+S.clients.length+". Advisor="+S.advisor+", queue="+S.queue+", search="+(S.q||"...")+".",...lines].join("\n");
 }
 function floorCard(c){
   const open=follows(c.id).filter(f=>f.status!=="done").map(f=>f.title+" ("+ (f.status==="waiting"?"waiting":dueText(f.due))+")");

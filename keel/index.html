@@ -21,7 +21,35 @@
 <meta name="twitter:description" content="October 2026 concept. Fictional accounts. A working health board for a success or account manager.">
 <meta name="twitter:image" content="https://canaca.github.io/interface-lab/img/keel.jpg">
 <meta name="twitter:image:alt" content="Keel: a sample account book with health, renewal, and a save plan waiting for a person">
-<style>[hidden]{display:none!important}body{margin:0;background:#0F0C0A}</style>
+<style>[hidden]{display:none!important}body{margin:0;background:#0F0C0A}.btn,.btn.sm{min-height:44px}
+.filters input,.filters select,.sheet textarea,#planIn{min-height:44px}
+.toast button{min-height:44px;min-width:44px}
+#tOpen,#spoke,#still{width:44px;height:44px;margin:0;accent-color:#F4E7D7;flex:none}
+.panel{margin:0 0 14px}
+.panel h2{margin:8px 0 12px;font-family:var(--sans);font-weight:300;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15;text-transform:none;color:var(--cream);display:block}
+.panelgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.panel article h3{margin:0 0 6px;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--cream);font-family:var(--sans)}
+.panel article p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.pick{min-height:44px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--edge-2);background:rgba(255,222,190,.04);color:var(--cream);cursor:pointer;font:inherit}
+.pick b{display:block;font-size:14px;font-weight:600}
+.pick small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;line-height:1.35}
+.pick[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(111,227,208,.14)}
+#planIn{width:100%;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--edge);padding:10px;color:var(--cream);font-size:14px}
+label.note{min-height:44px;display:flex;align-items:center}
+.ferr{color:var(--red)!important}
+.wk{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wk li{padding:10px 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(0,0,0,.18);display:flex;flex-direction:column;gap:4px}
+.wk li.flag{border-color:rgba(233,164,110,.55)}
+.wk .when{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl li{padding:8px 0;border-top:1px solid var(--edge);font-size:13.5px}
+.tl .when{display:block}
+.diff{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.diff li{padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:rgba(0,0,0,.18);font-size:13.5px}
+@media (max-width:720px){.panelgrid,.picks{grid-template-columns:minmax(0,1fr)}}
+
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -146,6 +174,17 @@ tr.acct.on td{background:rgba(111,227,208,.07)}
 @media (max-width:720px){.lay,.kpis{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}.cs dl{grid-template-columns:1fr}.cs dt{padding-top:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+.card.panel h2{margin:8px 0 12px;font-family:var(--sans);font-weight:300;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15;text-transform:none;color:var(--cream);display:block}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -164,7 +203,47 @@ tr.acct.on td{background:rgba(111,227,208,.07)}
     </select></label>
     <span class="tag">Concept · October 2026</span>
   </header>
-  <p class="banner">Sample data for a fictional product, Fieldnote. The health score adds up five signals you can see. It is not a prediction or a finance report. Nothing here changes a real customer list.</p>
+  <p class="banner">Sample data for a fictional product, Fieldnote. The health score adds up five signals you can see. It is not a prediction or a finance report. A week plan stays on this page. Nothing is emailed.</p>
+  <section class="card panel" aria-labelledby="caseTitle">
+    <span class="tag">Illustrative · not a measured result</span>
+    <h2 id="caseTitle">Renewal week is still a spreadsheet</h2>
+    <div class="panelgrid">
+      <article>
+        <h3>The problem</h3>
+        <p>The book is a list of names. A success manager cannot see, in one place, who went quiet, whose champion left, and whose onboarding never finished.</p>
+      </article>
+      <article>
+        <h3>The approach</h3>
+        <p>Pick one of four fictional accounts, or write a sentence. The draft turns the signals into a week: who is called, what is asked, and what happens if they answer, stay quiet, or name someone who can decide.</p>
+      </article>
+      <article>
+        <h3>What a person still decides</h3>
+        <p>Which flagged steps belong. Whether the dry-run timeline looks right. Whether to mark the plan as this week's work. The draft does not log itself.</p>
+      </article>
+      <article>
+        <h3>Before and after</h3>
+        <p><b style="color:var(--cream);font-weight:600">Illustrative.</b> Before: the row sits until someone remembers it. After: the week has a call, a branch, and a task that stays on the page. Nothing is emailed.</p>
+      </article>
+    </div>
+    <p class="note">Concept direction. AI-assisted build (Claude, Cursor). Fieldnote, the accounts, and the people are fictional.</p>
+  </section>
+
+  <section class="card" id="week" aria-label="Draft this week's plan">
+    <h2><span>This week's plan</span><i id="planState">Not marked</i></h2>
+    <p class="sub" style="margin-top:0">Pick a fictional account. The draft uses the signals you can see. Steps the signals did not ask for stay flagged until a person checks them.</p>
+    <div class="picks" role="group" aria-label="Example accounts" id="picks"></div>
+    <label class="note" for="planIn">What this account needs this week</label>
+    <textarea id="planIn" rows="3" placeholder="Copperleaf Spa renews in 9 days and the champion left. Call today and ask who can decide."></textarea>
+    <p class="note ferr" id="planErr" role="alert" hidden></p>
+    <div class="row">
+      <button class="btn pri" id="planDraft" type="button">Draft the week</button>
+      <button class="btn" id="planCheck" type="button">Check before this week</button>
+      <button class="btn" id="planVers" type="button">Versions</button>
+    </div>
+    <p class="note">Nothing is emailed. A dry run has to finish, and a person marks the plan, before this demo calls it this week's work.</p>
+    <div id="planBody"></div>
+  </section>
+
   <div class="kpis" id="kpis"></div>
   <div class="lay">
     <section class="card" aria-label="Account book">
@@ -192,15 +271,16 @@ tr.acct.on td{background:rgba(111,227,208,.07)}
     <dl>
       <dt>Role</dt><dd>Concept direction</dd>
       <dt>Tools</dt><dd>AI-assisted build (Claude, Cursor)</dd>
-      <dt>Problem</dt><dd>Renewal week arrives and the account list is a spreadsheet of names. The account owner can't see in one place who went quiet, whose main contact left, and whose onboarding never finished.</dd>
+      <dt>Problem</dt><dd>Renewal week arrives and the account list is a spreadsheet of names. The account owner can't see in one place who went quiet, whose main contact left, and whose onboarding never finished. The next step is a guess.</dd>
       <dt>User</dt><dd>A customer success or account manager working a book of business-to-business accounts.</dd>
       <dt>Decisions</dt><dd><ol>
         <li><b>You can see what makes up each score.</b> Five signals, each with points. No hidden model and no revenue forecast.</li>
         <li><b>Filters narrow the list.</b> Health, owner, plan, and a focus (needs a touch, renewal soon, onboarding stalled) all narrow the same list. The numbers at the top match your filters.</li>
-        <li><b>You confirm each next step.</b> Check-in, save plan, and onboarding follow-up ask for a note before anything is logged. You can snooze an account, but only on purpose.</li>
+        <li><b>You confirm each next step.</b> Check-in, save plan, and onboarding follow-up ask for a note before anything is logged. A check-in does not clear the quiet days while the champion is missing, unless you say you spoke with someone who can decide. Snooze stays off when renewal is inside 14 days, unless you say you will still work the account.</li>
+        <li><b>A week plan, then a person.</b> Four fictional accounts, or a sentence, become a call, a branch, and a task. Steps the signals did not ask for stay flagged. A dry run shows the timeline. Marking the plan stays blocked until those steps are checked and the dry run finishes. Versions show what changed, and rollback puts the previous plan back. Rejected: a score that hides the five signals, and a check-in that makes a missing champion look resolved. Nothing is emailed.</li>
         <li><b>A failed save keeps the note.</b> The error says nothing was logged. Try again uses the same words.</li>
         <li><b>Export saves only what your filters show.</b> The file says the data is fictional.</li></ol></dd>
-      <dt>Outcome</dt><dd>A clickable prototype of the book, the account, the task list, undo, and export, with empty, loading, and save-error states. Not tested with a real success team. It makes no claim about how many customers stay or leave.</dd>
+      <dt>Outcome</dt><dd>A clickable prototype of the book, the week plan, the dry run, and the version a person marks, with undo, export, and empty, loading, and save-error states. Not tested with a real success team. It makes no claim about how many customers stay or leave. The before and after above is illustrative.</dd>
       <dt>Date</dt><dd>October 2026 concept, directed by Cesar Navarro with AI tools (Claude, Cursor). Not a client engagement, and not a finance tool.</dd>
       <dt>Label</dt><dd>Concept. Fieldnote, the accounts, and the people are fictional.</dd>
     </dl>
@@ -235,8 +315,8 @@ function seedTasks(){return [
   {id:"t3",aid:"a7",title:"Restart onboarding",owner:"Priya Shah",due:"Oct 14",status:"open",note:"Admin invite was never accepted."}
 ];}
 let D="live",run=0,seq=4;
-const S={accounts:[],tasks:[],sel:null,q:"",health:"all",owner:"all",plan:"all",focus:"all",sort:"risk",taskOwner:"all",taskOpen:true,pending:null,draft:"",errUsed:false,undo:[]};
-function reset(){run++;S.accounts=seedAccounts();S.tasks=seedTasks();S.sel=null;S.q="";S.health="all";S.owner="all";S.plan="all";S.focus="all";S.sort="risk";S.taskOwner="all";S.taskOpen=true;S.pending=null;S.draft="";S.errUsed=false;S.undo=[];}
+const S={accounts:[],tasks:[],sel:null,q:"",health:"all",owner:"all",plan:"all",focus:"all",sort:"risk",taskOwner:"all",taskOpen:true,pending:null,draft:"",errUsed:false,undo:[],play:null,sentence:"",checked:{},dry:null,drafted:false,versions:[],liveId:null,showCheck:false,showVers:false,showDiff:false,week:null,spoke:false,still:false};
+function reset(){run++;S.accounts=seedAccounts();S.tasks=seedTasks();S.sel=null;S.q="";S.health="all";S.owner="all";S.plan="all";S.focus="all";S.sort="risk";S.taskOwner="all";S.taskOpen=true;S.pending=null;S.draft="";S.errUsed=false;S.undo=[];S.play=null;S.sentence="";S.checked={};S.dry=null;S.drafted=false;S.versions=[];S.liveId=null;S.showCheck=false;S.showVers=false;S.showDiff=false;S.week=null;S.spoke=false;S.still=false;}
 function score(a){
   const touch=a.touch<=7?25:a.touch<=14?16:a.touch<=29?8:0;
   const tickets=a.tickets===0?20:a.tickets<=2?10:0;
@@ -272,8 +352,8 @@ function view(){
   rows.sort((a,b)=>S.sort==="name"?key.name(a).localeCompare(key.name(b)):key[S.sort](a)-key[S.sort](b));
   return rows;
 }
-function snap(){S.undo.push(JSON.stringify({accounts:S.accounts,tasks:S.tasks,sel:S.sel}));if(S.undo.length>20)S.undo.shift();}
-function undo(){const raw=S.undo.pop();if(!raw)return;const p=JSON.parse(raw);S.accounts=p.accounts;S.tasks=p.tasks;S.sel=p.sel;S.pending=null;render();toast("Undone. The sample book is back one step.");}
+function snap(){S.undo.push(JSON.stringify(planSnap()));if(S.undo.length>20)S.undo.shift();}
+function undo(){const raw=S.undo.pop();if(!raw)return;const p=JSON.parse(raw);S.accounts=p.accounts;S.tasks=p.tasks;S.sel=p.sel;S.pending=null;if("play" in p){S.play=p.play;S.sentence=p.sentence||"";S.checked=p.checked||{};S.dry=p.dry||null;S.drafted=!!p.drafted;S.versions=p.versions||[];S.liveId=p.liveId||null;S.week=p.week||null;S.showCheck=false;S.showVers=!!p.showVers;S.showDiff=false}render();toast("Undone. The sample book is back one step.");}
 function acct(id){return S.accounts.find(a=>a.id===id)}
 let tt;function toast(m,u){$("toastMsg").textContent=m;$("toastUndo").hidden=!u;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),3200)}
 
@@ -287,7 +367,7 @@ function kpis(){
   ];
   $("kpis").innerHTML=items.map(([k,n,l,kind])=>{
     const on=kind==="health"?S.health===k:S.focus===k;
-    return `<button type="button" class="card kpi${on?" on":""}" data-kpi="${k}" aria-pressed="${on}"><b class="m">${D==="loading"?"—":n}</b><span class="sub">${l}</span></button>`;
+    return `<button type="button" class="card kpi${on?" on":""}" data-kpi="${k}" aria-pressed="${on}"><b class="m">${D==="loading"?"...":n}</b><span class="sub">${l}</span></button>`;
   }).join("");
 }
 function filters(){
@@ -343,6 +423,7 @@ function sheet(a){
     <label class="note" for="note">Note ${kind==="snooze"?"(optional)":"(required)"}</label>
     <textarea id="note" ${sending?"disabled":""}>${esc(S.draft)}</textarea>
     <p class="note" id="noteErr" hidden style="color:var(--red)">Add a short note, at least 3 characters. Nothing was logged.</p>
+    ${guardHtml(a,kind)}
     ${failed?`<div class="err"><div><b>Nothing was logged.</b><br>The sample save failed. Your note is still here.</div></div>`:""}
     <div class="row">${sending?'<button class="btn pri" disabled type="button"><span class="spin"></span>Saving…</button>':`<button class="btn pri" type="button" data-go>${failed?"Try again":"Confirm"}</button><button class="btn ghost" type="button" data-cancel>Cancel</button>`}</div>
     <p class="note">Sample only. This does not update a live account.</p></div>`;
@@ -359,17 +440,22 @@ function tasks(){
       <label class="chip"><input id="tOpen" type="checkbox" ${S.taskOpen?"checked":""}> Open only</label>
     </div>`+(list.length?list.map(t=>{const a=acct(t.aid);return `<div class="task ${t.status}"><div><b>${esc(t.title)}</b><span class="sub" style="display:block">${a?esc(a.n):""} · ${esc(t.owner)} · due ${esc(t.due)}</span><span class="note">${esc(t.note)}</span></div><div class="row">${t.status==="open"?`<button class="btn sm" type="button" data-done="${t.id}">Mark done</button>`:`<span class="chip ok">Done</span>`}<button class="btn sm ghost" type="button" data-jump="${t.aid}">Open</button></div></div>`}).join(""):'<p class="note">No tasks match this filter.</p>');
 }
-function render(){kpis();filters();table();detail();tasks();$("undoBtn").disabled=!S.undo.length;$("exportBtn").disabled=D!=="live"&&D!=="saveerr";$("copyBtn").disabled=D!=="live"&&D!=="saveerr"}
+function render(){kpis();filters();table();detail();tasks();if(typeof paintPlan==="function")paintPlan();if(typeof saveKeel==="function")saveKeel();$("undoBtn").disabled=!S.undo.length;$("exportBtn").disabled=D!=="live"&&D!=="saveerr";$("copyBtn").disabled=D!=="live"&&D!=="saveerr"}
 function summary(){
   const rows=view();
   const lines=rows.map(a=>{const s=score(a);return `- ${a.n} · ${BAND[s.band]} · ${s.total} · renewal ${a.renewal}d · touch ${a.touch}d · ${a.owner}`});
-  return [`Keel account health · sample data · October 2026 concept`,`Fictional Fieldnote book. Not a live customer book.`,`Showing ${rows.length} of ${S.accounts.length}. Filters: health=${S.health}, owner=${S.owner}, plan=${S.plan}, focus=${S.focus}, search=${S.q||"—"}, sort=${S.sort}.`,...lines].join("\n");
+  return [`Keel account health · sample data · October 2026 concept`,`Fictional Fieldnote book. Not a live customer book.`,`Showing ${rows.length} of ${S.accounts.length}. Filters: health=${S.health}, owner=${S.owner}, plan=${S.plan}, focus=${S.focus}, search=${S.q||"none"}, sort=${S.sort}.`,...lines].join("\n");
 }
-function apply(kind,note){
+function apply(kind,note,opt){
+  opt=opt||{};
   const a=acct(S.sel);if(!a)return;
   snap();
   const today="Oct 10";
-  if(kind==="checkin"){a.touch=0;a.log.unshift([today,"Check-in logged. "+note]);}
+  if(kind==="checkin"){
+    const gap=a.champion==="left"||a.champion==="unknown";
+    if(gap&&!opt.spoke){a.log.unshift([today,"Check-in note kept. Last touch was not cleared, because nobody who can decide was confirmed. "+note]);}
+    else{a.touch=0;if(opt.spoke&&a.champion!=="known")a.champion="known";a.log.unshift([today,"Check-in logged. "+note]);}
+  }
   else if(kind==="save"){S.tasks.unshift({id:"t"+(seq++),aid:a.id,title:"Save plan",owner:a.owner,due:"Oct 17",status:"open",note});a.log.unshift([today,"Save plan started. "+note]);}
   else if(kind==="onboard"){if(a.onboard==="stalled")a.onboard="partial";S.tasks.unshift({id:"t"+(seq++),aid:a.id,title:"Onboarding follow-up",owner:a.owner,due:"Oct 16",status:"open",note});a.log.unshift([today,"Onboarding follow-up logged. "+note]);}
   else if(kind==="snooze"){a.snooze=a.snooze?0:7;a.log.unshift([today,a.snooze?"Snoozed for 7 days. "+(note||"No note."):"Snooze cleared. "+(note||"")]);}
@@ -377,13 +463,22 @@ function apply(kind,note){
 }
 async function confirm(){
   const kind=S.pendingKind,box=$("note");
-  S.draft=box?box.value:S.draft;
+  if(!box){toast("The note field is not on screen. Nothing was logged.");return}
+  const rect=box.getBoundingClientRect();
+  if(rect.bottom<8||rect.top>window.innerHeight-8)box.scrollIntoView({block:"center"});
+  S.draft=box.value;
   const note=S.draft.trim();
-  if(kind!=="snooze"&&note.length<3){$("noteErr").hidden=false;return}
+  const err=$("noteErr");
+  const spoke=!!($("spoke")&&$("spoke").checked);
+  const still=!!($("still")&&$("still").checked);
+  S.spoke=spoke;S.still=still;
+  if(kind!=="snooze"&&note.length<3){if(err){err.hidden=false;err.textContent="Add a short note, at least 3 characters. Nothing was logged."}box.focus();return}
+  const a=acct(S.sel);
+  if(kind==="snooze"&&a&&!a.snooze&&a.renewal<14&&!still){if(err){err.hidden=false;err.textContent="Renewal is inside 14 days. Check that you will still work this account, or cancel. Nothing was snoozed."}toast("Snooze stays off. Nothing was logged.");return}
   const my=++run;S.pending="sending";detail();
   await sleep(700);if(my!==run)return;
   if(D==="saveerr"&&!S.errUsed){S.errUsed=true;S.pending="failed";detail();toast("Save failed. Nothing was logged.");return}
-  apply(kind,note);
+  apply(kind,note,{spoke,still});
 }
 function select(id){if(S.sel===id){const a=S.accounts.find(x=>x.id===id);toast((a?a.n:"This account")+" is already open.");return}S.sel=id;S.pending=null;detail();table();}
 
@@ -394,7 +489,7 @@ document.body.addEventListener("click",e=>{
   if(e.target.closest("#clearF")||e.target.closest("[data-clear]")){S.q="";S.health=S.owner=S.plan=S.focus="all";S.sort="risk";render();toast("Filters cleared.");return}
   if(e.target.closest("[data-load]")){D="live";$("demo").value="live";reset();render();toast("Sample book loaded.");return}
   const row=e.target.closest("tr.acct");if(row){select(row.dataset.id);return}
-  const act=e.target.closest("[data-act]");if(act){S.pendingKind=act.dataset.act;S.pending="confirm";S.draft="";detail();return}
+  const act=e.target.closest("[data-act]");if(act){openSheet(act.dataset.act);return}
   if(e.target.closest("[data-cancel]")){S.pending=null;S.draft="";detail();return}
   if(e.target.closest("[data-go]")){confirm();return}
   const done=e.target.closest("[data-done]");if(done){const t=S.tasks.find(x=>x.id===done.dataset.done);if(!t)return;snap();t.status="done";render();toast("Task marked done on the sample book.",true);return}
@@ -415,7 +510,222 @@ $("resetBtn").addEventListener("click",()=>{D="live";$("demo").value="live";rese
 $("undoBtn").addEventListener("click",undo);
 $("toastUndo").addEventListener("click",()=>{undo();$("toast").classList.remove("on")});
 $("demo").addEventListener("change",e=>{D=e.target.value;reset();if(D==="empty"){S.accounts=[];S.tasks=[];}render();if(D==="loading")toast("This shows the loading screen. Switch back to Live book to see the data.");if(D==="saveerr")toast("This test makes the next save fail. Your note stays safe.")});
-reset();render();
+const KEY="il-keel";
+const PLAYS=[
+  {id:"copperleaf",aid:"a5",title:"Renewal, champion gone",sub:"Copperleaf Spa · Marcus Hale",
+    sentence:"Copperleaf Spa renews in 9 days and the champion left. Call today, ask who can decide, and do not send a renewal note until someone is named.",
+    task:"Call Copperleaf Spa again",due:"Oct 12",
+    steps:[
+      {id:"call",t:"Call Copperleaf Spa today",d:"Marcus Hale makes the call. It stays on this page.",when:"Today",channel:"Call"},
+      {id:"ask",t:"Ask who can decide",d:"The champion left. The call asks for the person who can renew.",when:"Today",channel:"Call"},
+      {id:"hold",t:"Hold the renewal note",d:"No renewal note goes out until a person is named.",when:"Today",channel:"On this page",flag:true,why:"The signals did not ask for a renewal note. A person checks this before it stays in the plan."},
+      {id:"wait",t:"If nobody answers in 2 days, keep a task for Marcus",d:"The task stays on the book. Nothing is emailed.",when:"In 2 days",channel:"Task"}
+    ]},
+  {id:"summit",aid:"a1",title:"Onboarding stalled",sub:"Summit Heating · Priya Shah",
+    sentence:"Summit Heating stalled in onboarding and the champion left. Call today to find who replaced her, and do not clear the quiet days with a check-in.",
+    task:"Find the new champion at Summit Heating",due:"Oct 13",
+    steps:[
+      {id:"call",t:"Call Summit Heating today",d:"Priya Shah asks who replaced the champion.",when:"Today",channel:"Call"},
+      {id:"keep",t:"Keep onboarding stalled until someone is named",d:"The sample card stays stalled. Naming a person is what moves it.",when:"Today",channel:"On this page"},
+      {id:"touch",t:"Do not clear the quiet days",d:"A check-in would hide 33 days of silence. That step stays flagged.",when:"Today",channel:"On this page",flag:true,why:"The signals show a champion who left. Clearing last touch would make the score look healthier than the book is."},
+      {id:"wait",t:"If nobody answers in 3 days, keep a task for Priya",d:"The task stays on the book. Nothing is emailed.",when:"In 3 days",channel:"Task"}
+    ]},
+  {id:"atlas",aid:"a7",title:"Invite never accepted",sub:"Atlas Movers · Priya Shah",
+    sentence:"Atlas Movers stopped after the admin invite. Ask Priya to resend it, call the account, and do not mark the account healthy.",
+    task:"Resend the Atlas Movers admin invite",due:"Oct 14",
+    steps:[
+      {id:"task",t:"Task for Priya: resend the admin invite",d:"The invite is a task on this page. It is not an email from this demo.",when:"Today",channel:"Task"},
+      {id:"call",t:"Call Atlas Movers today",d:"Ask who should accept the invite.",when:"Today",channel:"Call"},
+      {id:"health",t:"Do not mark the account healthy",d:"Usage is low and onboarding is stalled. Healthy is not supported.",when:"Today",channel:"On this page",flag:true,why:"The five signals do not support a healthy mark."},
+      {id:"wait",t:"If the invite is still open in 4 days, keep the task",d:"Accepted moves onboarding from stalled to partial. No reply leaves the task open. Nothing is emailed.",when:"In 4 days",channel:"Task"}
+    ]},
+  {id:"brightline",aid:"a3",title:"Usage dropped",sub:"Brightline Plumbing · Elena Voss",
+    sentence:"Brightline Plumbing dropped in usage after a second location opened. Ask who runs that location. Do not offer a discount.",
+    task:"Ask Brightline who runs the second location",due:"Oct 14",
+    steps:[
+      {id:"call",t:"Call and ask who runs the second location",d:"Elena Voss makes the call. The champion is still unknown.",when:"Today",channel:"Call"},
+      {id:"name",t:"If they name someone, log that name on the card",d:"The sample card can record a known champion. Nothing is emailed.",when:"Today",channel:"On this page"},
+      {id:"disc",t:"Do not offer a discount",d:"A discount is not one of the five signals.",when:"Today",channel:"On this page",flag:true,why:"The sentence and the signals do not support a discount. A person checks this before it stays out of the plan."},
+      {id:"wait",t:"If nobody answers in 4 days, keep a task for Elena",d:"The task stays on the book. Nothing is emailed.",when:"In 4 days",channel:"Task"}
+    ]}
+];
+function clone(v){return JSON.parse(JSON.stringify(v==null?null:v))}
+function planSnap(){return {accounts:clone(S.accounts),tasks:clone(S.tasks),sel:S.sel,play:S.play,sentence:S.sentence,checked:clone(S.checked),dry:S.dry,drafted:S.drafted,versions:clone(S.versions),liveId:S.liveId,showCheck:S.showCheck,showVers:S.showVers,week:clone(S.week)}}
+function saveKeel(){if(D!=="live"&&D!=="saveerr")return;try{localStorage.setItem(KEY,JSON.stringify({accounts:S.accounts,tasks:S.tasks,sel:S.sel,play:S.play,sentence:S.sentence,checked:S.checked,dry:S.dry,drafted:S.drafted,versions:S.versions,liveId:S.liveId,week:S.week}))}catch(e){}}
+function loadKeel(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(!r||!Array.isArray(r.accounts))return;S.accounts=r.accounts;S.tasks=r.tasks||S.tasks;S.sel=r.sel||null;S.play=r.play||null;S.sentence=r.sentence||"";S.checked=r.checked||{};S.dry=r.dry||null;S.drafted=!!r.drafted;S.versions=r.versions||[];S.liveId=r.liveId||null;S.week=r.week||null}catch(e){}}
+function currentPlay(){return S.week}
+function blockers(){
+  const steps=S.week?S.week.steps:[];
+  const flags=steps.filter(s=>s.flag&&!S.checked[s.id]);
+  const blocks=[];
+  if(!S.drafted)blocks.push("Draft the week first. Nothing is marked.");
+  if(flags.length)blocks.push(flags.length+(flags.length===1?" step still needs":" steps still need")+" a person to check it.");
+  if(!S.dry)blocks.push("Run the week first. Pick answered, no reply, or named someone.");
+  return blocks;
+}
+function timelineFor(dry){
+  const p=S.week;if(!p)return [];
+  const a=acct(p.aid);
+  const who=a?a.owner.split(" ")[0]:"The owner";
+  const name=a?a.n:"the account";
+  if(dry==="replied")return [
+    ["Today","Call",who+" calls "+name+". They answer. The question stays on the card. Nothing is emailed."],
+    ["Today","On this page","Flagged steps stay visible. A person still has to check them."]
+  ];
+  if(dry==="named")return [
+    ["Today","Call",who+" calls "+name+". They name someone who can decide."],
+    ["Today","On this page","The sample card can record a known champion when a person marks the plan. Nothing is emailed."]
+  ];
+  return [
+    ["Today","Call",who+" calls "+name+". Nobody answers."],
+    [p.steps[p.steps.length-1].when,"Task",p.task+". The task stays on the book. Nothing is emailed."]
+  ];
+}
+function paintPlan(){
+  const box=$("planBody"),picks=$("picks"),state=$("planState"),inp=$("planIn");
+  if(!box||!picks)return;
+  picks.innerHTML=PLAYS.map(p=>`<button class="pick" type="button" data-play="${p.id}" aria-pressed="${S.play===p.id}"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></button>`).join("");
+  if(inp&&document.activeElement!==inp)inp.value=S.sentence||"";
+  if(state)state.textContent=S.liveId?"This week's plan":"Not marked";
+  if(D==="loading"||D==="empty"){box.innerHTML=`<p class="note">${D==="loading"?"This is the loading screen. Switch back to Live book to draft a week.":"The book is empty. Load the sample book to draft a week."}</p>`;return}
+  if(!S.drafted||!S.week){box.innerHTML="";return}
+  const p=S.week;
+  const a=acct(p.aid);
+  let html=`<p class="sub" style="margin:12px 0 0">${a?esc(a.n)+" · "+esc(a.owner):"Sample account"}. Nothing is emailed.</p>`;
+  html+=`<ol class="wk">${p.steps.map(s=>`<li class="${s.flag?"flag":""}"><span class="when">${esc(s.when)} · ${esc(s.channel)}${s.flag?" · Needs a check":""}</span><b>${esc(s.t)}</b><span class="sub">${esc(s.d)}</span>${s.flag?`<span class="note">${esc(s.why)}</span><button class="btn sm" type="button" data-flag="${s.id}">${S.checked[s.id]?"Checked":"Mark checked"}</button>`:""}</li>`).join("")}</ol>`;
+  html+=`<div class="sec" style="margin-top:14px"><span>Dry run</span><span>nothing is emailed</span></div><div class="row" role="group" aria-label="Dry run outcome">
+    <button class="btn sm" type="button" data-dry="replied" aria-pressed="${S.dry==="replied"}">They answered</button>
+    <button class="btn sm" type="button" data-dry="noreply" aria-pressed="${S.dry==="noreply"}">No reply</button>
+    <button class="btn sm" type="button" data-dry="named" aria-pressed="${S.dry==="named"}">They named someone</button>
+  </div>`;
+  if(S.dry){
+    const rows=timelineFor(S.dry);
+    html+=`<ol class="tl">${rows.map(r=>`<li><span class="when">${esc(r[0])} · ${esc(r[1])}</span>${esc(r[2])}</li>`).join("")}</ol>`;
+  }
+  if(S.showCheck){
+    const blocks=blockers();
+    html+=`<div class="sheet" style="margin-top:12px"><div class="q">Check before this week</div>`;
+    if(blocks.length){
+      html+=`<ul class="wk">${blocks.map(b=>`<li><b>${esc(b)}</b><span class="sub">The plan stays a draft.</span></li>`).join("")}</ul><p class="note">Nothing was emailed, and nothing was marked.</p>`;
+    }else{
+      html+=`<p class="sub" style="margin:0">Flagged steps are checked, and the dry run finished (${S.dry==="replied"?"they answered":S.dry==="named"?"they named someone":"no reply"}). Marking writes the plan onto the sample book in this browser.</p><button class="btn pri" type="button" id="planMark">Mark this week's plan</button><p class="note">Nothing is emailed.</p>`;
+    }
+    html+=`</div>`;
+  }
+  if(S.showVers){
+    html+=`<div class="sheet" style="margin-top:12px"><div class="q">Versions</div>`;
+    if(!S.versions.length)html+=`<p class="note">No version yet. A person marks a plan after the dry run.</p>`;
+    else{
+      html+=`<ol class="wk">${S.versions.map(v=>`<li><span class="when">${esc(v.at)} · ${esc(v.title)}${v.id===S.liveId?" · this week":""}</span><span class="sub">${esc(v.dryLabel)}</span></li>`).join("")}</ol>`;
+      html+=`<div class="row"><button class="btn sm" type="button" id="planDiff">Show changes</button><button class="btn sm" type="button" id="planBack">Roll back</button></div>`;
+      if(S.showDiff&&S.versions[0])html+=`<ul class="diff">${S.versions[0].lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`;
+    }
+    html+=`</div>`;
+  }
+  box.innerHTML=html;
+}
+function draftPlan(){
+  const text=(S.sentence||"").trim();
+  const err=$("planErr");
+  if(D==="loading"||D==="empty"){toast(D==="loading"?"This is the loading screen. Switch back to Live book to draft a week.":"The book is empty. Load the sample book to draft a week.");return}
+  if(!text){if(err){err.hidden=false;err.textContent="Write what the week should do. Nothing was drafted."}return}
+  if(err)err.hidden=true;
+  const known=PLAYS.find(p=>p.sentence===text);
+  let plan;
+  if(known)plan=clone(known);
+  else{
+    const named=S.accounts.find(a=>text.toLowerCase().includes(a.n.toLowerCase()));
+    const base=named||acct(S.sel)||S.accounts.find(a=>score(a).band==="risk")||S.accounts[0];
+    const wantsEmail=/email/i.test(text),wantsDiscount=/discount/i.test(text);
+    plan={id:"custom",aid:base.id,title:base.n,sentence:text,task:"Follow up with "+base.n,due:"Oct 12",steps:[
+      {id:"call",t:"Call "+base.n+" today",d:"The owner makes the call. It stays on this page.",when:"Today",channel:"Call"},
+      {id:"ask",t:"Ask the question in the sentence",d:text,when:"Today",channel:"Call"},
+      {id:"mail",t:wantsEmail?"Hold the email on this page":"Do not email the account",d:wantsEmail?"The sentence asked for an email. This demo does not send it.":"The sentence did not ask for an email.",when:"Today",channel:"On this page",flag:true,why:wantsEmail?"An email stays flagged until a person checks it. Nothing is sent from this page.":"The sentence did not mention an email."},
+      {id:"wait",t:"If there is no reply in 2 days, keep a task",d:"The task stays on the book. Nothing is emailed.",when:"In 2 days",channel:"Task"}
+    ]};
+    if(wantsDiscount)plan.steps.splice(3,0,{id:"disc",t:"Do not offer a discount",d:"A discount is not one of the five signals.",when:"Today",channel:"On this page",flag:true,why:"The health signals do not support a discount."});
+  }
+  snap();
+  S.week=plan;S.play=plan.id;S.drafted=true;S.checked={};S.dry=null;S.showCheck=false;S.showDiff=false;S.sel=plan.aid;
+  render();
+  toast("Drafted on the sample book. Nothing was emailed.");
+}
+function markPlan(){
+  const blocks=blockers();if(blocks.length||!S.week){S.showCheck=true;paintPlan();return}
+  const my=++run;S.marking=true;paintPlan();
+  const prev={accounts:clone(S.accounts),tasks:clone(S.tasks)};
+  const note=S.dry==="named"?"They named someone who can decide.":S.dry==="replied"?"They answered. The question stays open.":"No reply. The task stays on the book.";
+  setTimeout(()=>{
+    if(my!==run)return;
+    if(D==="saveerr"&&!S.errUsed){S.errUsed=true;S.marking=false;toast("Save failed. The plan was not marked. Nothing was emailed.");paintPlan();return}
+    snap();
+    const a=acct(S.week.aid);
+    if(a){
+      a.log.unshift(["Oct 10","Week plan marked. "+note+" Nothing was emailed."]);
+      if(S.dry==="named"&&a.champion!=="known")a.champion="known";
+      if(S.dry==="noreply")S.tasks.unshift({id:"t"+(seq++),aid:a.id,title:S.week.task,owner:a.owner,due:S.week.due,status:"open",note:"From this week's plan. Nothing was emailed."});
+      if(S.play==="atlas"&&S.dry==="named"&&a.onboard==="stalled")a.onboard="partial";
+    }
+    const after={accounts:clone(S.accounts),tasks:clone(S.tasks)};
+    const lines=describeChange(prev,after);
+    const id="v"+(seq++);
+    S.versions.unshift({id,at:"Oct 10",title:S.week.title,dry:S.dry,dryLabel:note,lines,prev,snap:after});
+    S.liveId=id;S.marking=false;S.showVers=true;S.showDiff=true;S.showCheck=false;
+    render();
+    toast("Marked on the sample book. Nothing was emailed.",true);
+  },reduce?40:400);
+}
+function describeChange(before,after){
+  const lines=[];
+  after.accounts.forEach(a=>{
+    const b=before.accounts.find(x=>x.id===a.id);if(!b)return;
+    if(b.champion!==a.champion)lines.push(a.n+": champion was "+b.champion+", now "+a.champion+".");
+    if(b.onboard!==a.onboard)lines.push(a.n+": onboarding was "+b.onboard+", now "+a.onboard+".");
+    if(b.touch!==a.touch)lines.push(a.n+": last touch was "+b.touch+" days, now "+a.touch+".");
+    if(a.log.length!==b.log.length&&a.log[0])lines.push(a.n+": "+a.log[0][1]);
+  });
+  after.tasks.forEach(t=>{if(!before.tasks.some(x=>x.id===t.id))lines.push("Task added: "+t.title+" for "+t.owner+".")});
+  if(!lines.length)lines.push("The plan was marked. The sample book kept the same fields.");
+  lines.push("Nothing was emailed.");
+  return lines;
+}
+function guardHtml(a,kind){
+  if(kind==="checkin"&&(a.champion==="left"||a.champion==="unknown"))return `<label class="checkline"><input id="spoke" type="checkbox" ${S.spoke?"checked":""}><span>I spoke with someone who can decide</span></label><p class="note">Last touch stays where it is until that box is checked. A check-in should not make a missing champion look resolved.</p>`;
+  if(kind==="snooze"&&!a.snooze&&a.renewal<14)return `<label class="checkline"><input id="still" type="checkbox" ${S.still?"checked":""}><span>I will still work this account this week</span></label><p class="note">Renewal is in ${a.renewal} days. Snooze stays off unless you check that. Nothing is emailed.</p>`;
+  return "";
+}
+function openSheet(kind){S.pendingKind=kind;S.pending="confirm";S.draft="";S.spoke=false;S.still=false;detail();const n=$("note");if(n){n.scrollIntoView({block:"center"});n.focus()}}
+function rollbackPlan(){
+  const cur=S.versions[0];
+  if(!cur){toast("There is no version to roll back.");return}
+  snap();
+  S.accounts=clone(cur.prev.accounts);S.tasks=clone(cur.prev.tasks);
+  S.versions.shift();S.liveId=S.versions[0]?S.versions[0].id:null;S.showDiff=false;
+  render();
+  toast("Rolled back to the previous sample plan. Nothing was emailed.",true);
+}
+document.body.addEventListener("click",e=>{
+  const play=e.target.closest("[data-play]");
+  if(play){
+    const p=PLAYS.find(x=>x.id===play.dataset.play);if(!p)return;
+    if(S.play===p.id&&S.sentence===p.sentence){toast(p.title+" is already selected.");return}
+    S.play=p.id;S.sentence=p.sentence;S.drafted=false;S.week=null;S.dry=null;S.checked={};S.showCheck=false;
+    const err=$("planErr");if(err)err.hidden=true;render();return;
+  }
+  if(e.target.closest("#planDraft")){draftPlan();return}
+  if(e.target.closest("#planCheck")){if(!S.drafted){draftPlan();return}S.showCheck=true;S.showVers=false;paintPlan();const blocks=blockers();toast(blocks.length?blocks[0]:"Ready for a person to mark this week. Nothing is emailed.");return}
+  if(e.target.closest("#planVers")){if(D==="loading"||D==="empty"){toast(D==="loading"?"This is the loading screen. Switch back to Live book to see versions.":"The book is empty. Load the sample book to see versions.");return}S.showVers=!S.showVers;S.showCheck=false;paintPlan();return}
+  if(e.target.closest("#planMark")){markPlan();return}
+  if(e.target.closest("#planDiff")){S.showDiff=true;paintPlan();return}
+  if(e.target.closest("#planBack")){rollbackPlan();return}
+  const flag=e.target.closest("[data-flag]");
+  if(flag){snap();S.checked[flag.dataset.flag]=!S.checked[flag.dataset.flag];paintPlan();saveKeel();toast(S.checked[flag.dataset.flag]?"Checked. You can undo that.":"Check removed.",true);return}
+  const dry=e.target.closest("[data-dry]");
+  if(dry){if(S.dry===dry.dataset.dry){toast("That outcome is already selected.");return}S.dry=dry.dataset.dry;paintPlan();saveKeel();toast("Dry run updated. Nothing was emailed.");return}
+});
+document.body.addEventListener("input",e=>{if(e.target.id==="planIn"){S.sentence=e.target.value;const known=PLAYS.find(p=>p.sentence===S.sentence);if(known)S.play=known.id;const err=$("planErr");if(err)err.hidden=true}});
+
+reset();loadKeel();render();
 })();
 </script>
 </body>

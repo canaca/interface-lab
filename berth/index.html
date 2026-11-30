@@ -137,6 +137,16 @@ ul.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
   .scroll{max-height:none}
   .wrap{padding-inline:14px}
 }
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -171,7 +181,7 @@ ul.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
   </div>
   <div class="lay">
     <section class="card" aria-labelledby="listHead">
-      <h2 id="listHead">New accounts <i id="count">—</i></h2>
+      <h2 id="listHead">New accounts <i id="count">0</i></h2>
       <div class="filters">
         <input id="q" type="search" placeholder="Search accounts" aria-label="Search accounts" autocomplete="off">
         <select id="fOwner" aria-label="Owner">
@@ -319,10 +329,10 @@ function counts(){
 }
 function paintKpis(){
   const n=D==="loading"?null:D==="empty"?{blocked:0,not:0,track:0,complete:0}:counts();
-  $("nBlocked").textContent=n?n.blocked:"—";
-  $("nNot").textContent=n?n.not:"—";
-  $("nTrack").textContent=n?n.track:"—";
-  $("nDone").textContent=n?n.complete:"—";
+  $("nBlocked").textContent=n?n.blocked:"...";
+  $("nNot").textContent=n?n.not:"...";
+  $("nTrack").textContent=n?n.track:"...";
+  $("nDone").textContent=n?n.complete:"...";
   document.querySelectorAll("[data-status]").forEach(b=>{
     const on=(D==="live"||D==="saveerr")&&S.status===b.dataset.status;
     b.classList.toggle("on",on);
@@ -422,7 +432,7 @@ function render(){paintKpis();paintList();paintDetail();
 function summary(){
   const rows=view();
   const lines=rows.map(a=>"- "+a.n+" · "+LABELS[status(a)]+" · "+doneCount(a)+" of 5 · "+a.owner+" · "+nextStep(a));
-  return ["Berth onboarding · sample data · October 2026 concept","Fictional Fieldnote book. A nudge is a task. Nothing was emailed.","Showing "+rows.length+" of "+S.accounts.length+". Owner="+S.owner+", status="+S.status+", search="+(S.q||"—")+".",...lines].join("\n");
+  return ["Berth onboarding · sample data · October 2026 concept","Fictional Fieldnote book. A nudge is a task. Nothing was emailed.","Showing "+rows.length+" of "+S.accounts.length+". Owner="+S.owner+", status="+S.status+", search="+(S.q||"...")+".",...lines].join("\n");
 }
 async function copyText(text,okMsg){
   try{await navigator.clipboard.writeText(text)}

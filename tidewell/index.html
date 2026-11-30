@@ -118,6 +118,10 @@ pre.code .k{color:var(--accent)} pre.code .s{color:var(--cream)} pre.code .n{col
 :root{--up:#6FE3D0;--down:#E2725B;--total:#9C8A79}
 .lay{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:14px;align-items:start}
 .chart svg{width:100%;display:block}
+.months{display:none;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mbtn{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--edge-2);background:rgba(255,222,190,.06);color:var(--cream);cursor:pointer;font:inherit;padding:8px 10px}
+.mbtn.on{border-color:var(--accent);color:var(--cream)}
+@media (max-width:720px){.months{display:flex}.mbar{pointer-events:none}}
 .finding{font-weight:300;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.01em;line-height:1.2;margin:0 0 4px;text-wrap:balance}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -149,6 +153,16 @@ textarea.inp{min-height:56px;resize:vertical}
 .tchk input{accent-color:#6FE3D0;width:16px;height:16px}
 @media (max-width:1100px){.lay{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.chart{padding-left:8px;padding-right:8px}.chart svg{width:calc(100% + 40px);max-width:none;margin-left:-20px}}
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -162,7 +176,7 @@ textarea.inp{min-height:56px;resize:vertical}
     <span class="tag">Concept · demo data</span>
   </header>
   <div class="lay">
-    <section class="card chart" aria-label="Revenue chart"><h2><span id="cTitle">MRR · last 12 months</span><i id="cNote">click any month</i></h2><p class="finding" id="finding"></p><div id="chart"></div><div class="legend" id="legend"></div></section>
+    <section class="card chart" aria-label="Revenue chart"><h2><span id="cTitle">MRR · last 12 months</span><i id="cNote">click any month</i></h2><p class="finding" id="finding"></p><div id="chart"></div><div class="months" id="months" role="group" aria-label="Choose a month"></div><div class="legend" id="legend"></div></section>
     <section class="card" aria-label="Explanation" aria-live="polite"><h2>Explain <i id="pNote">what moved revenue</i></h2><div id="panel"></div></section>
   </div>
   <section class="card tcard" id="tasksCard" tabindex="-1" aria-label="Win-back tasks"><h2>Win-back tasks <i id="tCount">none yet</i></h2>
@@ -216,7 +230,8 @@ function overview(){S.view="overview";const W=760,H=330,L=56,R=16,T=16,mid=190,B
   const nmax=Math.max(...ROWS.map(r=>Math.abs(r.net))),nz=mid+70,ny=v=>nz-v/nmax*55;
   const path=ROWS.map((r,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(r.end).toFixed(1)).join(" ");
   const ticks=[lo+10,(lo+hi)/2,hi-10].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,222,190,.07)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" fill="#A38B78" font-size="10.5">$${Math.round(v)}K</text>`).join("");
-  const bars=ROWS.map((r,i)=>{const neg=r.net<0,sel=i===S.sel&&D!=="empty";return `<g class="mbar" data-i="${i}" tabindex="0" role="button" aria-label="${r.m}: net ${sk(r.net)}. Explain."><rect x="${x(i)-band/2}" y="${T}" width="${band}" height="${H-T}" fill="transparent"/>
+  const narrow=matchMedia("(max-width:720px)").matches;
+  const bars=ROWS.map((r,i)=>{const neg=r.net<0,sel=i===S.sel&&D!=="empty";const hit=narrow?"":' tabindex="0" role="button"';return `<g class="mbar" data-i="${i}"${hit} aria-label="${r.m}: net ${sk(r.net)}. Explain."><rect x="${x(i)-band/2}" y="${T}" width="${band}" height="${H-T}" fill="transparent"/>
     <rect x="${x(i)-band*.22}" y="${neg?nz:ny(r.net)}" width="${band*.44}" height="${Math.abs(ny(r.net)-nz)}" rx="3" fill="${neg?"var(--down)":"var(--up)"}" fill-opacity="${sel?1:.55}"><title>${r.m}: net ${sk(r.net)}</title></rect>
     <text x="${x(i)}" y="${H-10}" text-anchor="middle" fill="${sel?"#F4E7D7":"#A38B78"}" font-size="11" font-weight="${sel?600:400}">${r.m}</text></g>`}).join("");
   const j=ROWS[8];
@@ -227,7 +242,8 @@ function overview(){S.view="overview";const W=760,H=330,L=56,R=16,T=16,mid=190,B
     <text x="${L}" y="${mid+4}" fill="#A38B78" font-size="10">NET CHANGE BY MONTH</text>${bars}</svg>`;
   $("cTitle").textContent="MRR · last 12 months";$("cNote").textContent="click any month";
   $("finding").textContent=D==="empty"?`MRR grew every month, ending at ${k(ROWS[11].end)}`:`MRR fell ${k(-j.net)} in June, the only drop this year`;
-  $("legend").innerHTML='<span><i style="background:var(--bronze)"></i>MRR</span><span><i style="background:var(--up)"></i>Net gain</span><span><i style="background:var(--down)"></i>Net loss</span>'}
+  $("legend").innerHTML='<span><i style="background:var(--bronze)"></i>MRR</span><span><i style="background:var(--up)"></i>Net gain</span><span><i style="background:var(--down)"></i>Net loss</span>';
+  const months=$("months");if(months)months.innerHTML=narrow?ROWS.map((r,i)=>`<button type="button" class="mbtn${i===S.sel&&D!=="empty"?" on":""}" data-i="${i}" aria-pressed="${i===S.sel&&D!=="empty"}">${r.m}</button>`).join(""):"";}
 
 async function bridge(i){const r=ROWS[i];S.view="bridge";S.sel=i;const W=760,H=330,L=56,R=16,T=30,B=40;
   const steps=[["Start",r.start,"total"],["New",r.p[0],"up"],["Expansion",r.p[1],"up"],["Contraction",r.p[2],"down"],["Churn",r.p[3],"down"],["End",r.end,"total"]];
@@ -325,6 +341,7 @@ $("tasks").addEventListener("click",e=>{if(e.target.closest("[data-t=showall]"))
 $("tFilter").addEventListener("change",e=>{S.tfilter=e.target.value;renderTasks();toast(`Showing ${S.tfilter} tasks`)});
 $("tExport").addEventListener("click",()=>{if(!S.tasks.length){toast("No tasks to export yet.");return}csv([["account","segment","owner","due","status","reason","note","created"],...S.tasks.map(t=>[t.acct,t.seg,t.owner,t.due,t.done?"done":"open",t.why,t.note,t.created])],"tidewell-winback-tasks.csv");toast(`Exported ${S.tasks.length} tasks as CSV`)});
 $("chart").addEventListener("click",e=>{const c=e.target.closest("[data-churn]");if(c){accounts();return}const g=e.target.closest(".mbar[data-i]");if(g)explain(+g.dataset.i)});
+$("months").addEventListener("click",e=>{const b=e.target.closest(".mbtn");if(b)explain(+b.dataset.i)});
 $("chart").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".mbar[data-i]");if(g){e.preventDefault();explain(+g.dataset.i)}const c=e.target.closest("[data-churn]");if(c){e.preventDefault();accounts()}});
 $("demo").addEventListener("change",e=>{D=e.target.value;run++;S.tries=0;build(D==="empty");overview();pIdle();if(D==="loading"||D==="partial"||D==="actionerr")explain(8)});
 overview();pIdle();renderTasks();

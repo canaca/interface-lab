@@ -121,6 +121,16 @@ figcaption{color:var(--dim);font-size:12px;margin-top:6px}
   .cs dl{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -178,10 +188,10 @@ figcaption{color:var(--dim);font-size:12px;margin-top:6px}
   </section>
   <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500">Files an agent can read</h2>
   <ul class="files">
-    <li><a href="llms.txt">llms.txt</a> — the same idea, written for an agent</li>
-    <li><a href="openapi.json">openapi.json</a> — a hypothetical POST /intake-draft, marked concept, not implemented</li>
-    <li><a href=".well-known/agent.json">.well-known/agent.json</a> — an A2A-style agent card, marked concept</li>
-    <li><a href="status.json">status.json</a> — status concept, accepting waitlist</li>
+    <li><a href="llms.txt">llms.txt</a>: the same idea, written for an agent</li>
+    <li><a href="openapi.json">openapi.json</a>: a hypothetical POST /intake-draft, marked concept, not implemented</li>
+    <li><a href=".well-known/agent.json">.well-known/agent.json</a>: an A2A-style agent card, marked concept</li>
+    <li><a href="status.json">status.json</a>: status concept, accepting waitlist</li>
   </ul>
   <p class="note">POST /intake-draft is described only. This host does not run it. The sample above is a script in the page.</p>
   <h2 style="font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500">Waitlist</h2>
