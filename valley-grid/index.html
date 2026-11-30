@@ -245,6 +245,16 @@ html.vg-narrow .phone-note{display:block;margin-top:8px;font-size:15px;line-heig
   .card{background:rgba(28,21,17,.94)}
   .tbtn{text-decoration:none}
 }
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -602,7 +612,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const sk=(w,h,mt=0)=>`<div class="sk" style="width:${w};height:${h}px;margin-top:${mt}px"></div>`;
 const CHECK='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function head(chip){return `<div class="hd"><div class="row" style="align-items:center;margin-bottom:10px">${chip}<span class="chip">${W.alert?W.alert.id:""}</span></div>
-  <div class="t">Partial discharge is rising on bushing B</div><div class="w">Transformer T2 · Sierra Gate · raised ${W.ev.raised||"—"}</div></div>`}
+  <div class="t">Partial discharge is rising on bushing B</div><div class="w">Transformer T2 · Sierra Gate · raised ${W.ev.raised||"not set"}</div></div>`}
 function trendSVG(){const days=["Sep 28","Sep 29","Sep 30","Oct 1","Oct 2","Oct 3","Today"],B=[338,346,352,365,381,402,pdB()],A=[121,118,124,119,122,120,118],C=[139,142,138,141,144,140,141];
   const w=360,h=120,L=8,R=8,y0=12,yb=100,x=i=>L+i*(w-L-R)/6,y=v=>yb-((v-300)/220)*(yb-y0);const line=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Partial discharge on bushing B rose from 338 to ${pdB()} pC over 7 days, under the 500 pC limit">

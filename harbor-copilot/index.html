@@ -175,6 +175,16 @@ input.srch{width:220px}
 @media (max-width:640px){.tf{flex-basis:100%}input.srch{flex:1 1 140px;width:auto}}
 .prog{height:4px;border-radius:2px;background:var(--edge);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
 @media (max-width:1180px){.lay{grid-template-columns:minmax(0,1fr)}.rail{position:static}}
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -269,7 +279,7 @@ const prop=id=>(S.mode==="review"||S.mode==="applying")&&!S.done.has(id)?SET.fin
 function save(){store.set({deals:S.deals,log:S.log})}
 function cell(d,f,p){const c=p&&p.ch.find(x=>x[0]===f);const v=d[f];
   const base=f==="stage"?`<span class="st ${v==="Closed lost"?"lost":""}">${esc(v)}</span>`:esc(v);
-  if(!c)return base;return `<div class="diff"><span class="old">${esc(v||"—")}</span><span class="new">${esc(c[1])}</span><span class="why">${esc(c[2])}</span></div>`}
+  if(!c)return base;return `<div class="diff"><span class="old">${esc(v||"none")}</span><span class="new">${esc(c[1])}</span><span class="why">${esc(c[2])}</span></div>`}
 function rows(){const q=S.q.trim().toLowerCase();let list=S.deals.filter(d=>(!q||[d.n,d.co,d.owner,d.next,d.stage].join(" ").toLowerCase().includes(q))&&(!S.stage||d.stage===S.stage)&&(!S.only||prop(d.id)));
   const k=S.sort.k,dir=S.sort.dir;list.sort((a,b)=>{const x=k==="close"?closeKey(a.close):a[k],y=k==="close"?closeKey(b.close):b[k];return (typeof x==="string"?x.localeCompare(y):x-y)*dir});return list}
 function th(k,label,cls){const on=S.sort.k===k;return `<th class="${cls||""}" ${on?`aria-sort="${S.sort.dir>0?"ascending":"descending"}"`:""}><button class="sortb" type="button" data-sort="${k}">${label}<span aria-hidden="true">${on?(S.sort.dir>0?" ↑":" ↓"):""}</span></button></th>`}

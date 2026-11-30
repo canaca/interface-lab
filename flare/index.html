@@ -129,6 +129,16 @@ svg.chart{width:100%;height:auto;display:block}
   .kpis{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 44px targets */
+button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
+.btn.sm,button,.tbtn{min-width:44px}
+nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.sortb{min-width:48px;min-height:44px}
+input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
+
 </style>
 </head>
 <body>
@@ -214,7 +224,7 @@ const LEADS=[
 function sum(rows,k){return rows.reduce((a,r)=>a+r[k],0)}
 function pack(rows){const spend=sum(rows,"spend"),leads=sum(rows,"leads");return {spend,leads,cpl:spend/leads}}
 const PREV=pack(prior), NOW=pack(last);
-const money=n=>{const x=Number(n); return Number.isFinite(x)?"$"+Math.round(x):"—"}
+const money=n=>{const x=Number(n); return Number.isFinite(x)?"$"+Math.round(x):"n/a"}
 const CAMPS={
   wh:{name:"Water heater replacement",kind:"Lead form",alert:true,daily:80,other:"Drain cleaning",otherDaily:40},
   drain:{name:"Drain cleaning",kind:"Lead form",alert:false},
@@ -250,14 +260,14 @@ function capError(){
 function linesFor(lang){
   const from=money(PREV.cpl), to=money(NOW.cpl), move=money(S.shift), cap=money(S.cap);
   if(lang==="es") return [
-    "Solano Plumbing — anuncios de calentadores, últimos 7 días. Esto es una demostración, no un resultado real.",
+    "Solano Plumbing: anuncios de calentadores, últimos 7 días. Esto es una demostración, no un resultado real.",
     "El costo por consulta pasó de "+from+" a "+to+". El gasto siguió en "+money(NOW.spend)+" y las consultas bajaron de "+PREV.leads+" a "+NOW.leads+".",
     "La foto del anuncio lleva 26 días y la gente la ve demasiado. Esa es la señal más clara.",
     "También llegaron más personas que no necesitan este trabajo. El formulario de la página no cambió.",
     "No pausé anuncios ni moví dinero. Espero tu aprobación. Lo más que movería son "+move+" al día, por debajo de tu límite de "+cap+"."
   ];
   return [
-    "Solano Plumbing — water heater ads, last 7 days. This is a demo, not a real result.",
+    "Solano Plumbing: water heater ads, last 7 days. This is a demo, not a real result.",
     "Cost per lead went from "+from+" to "+to+". Spend stayed "+money(NOW.spend)+" and leads fell from "+PREV.leads+" to "+NOW.leads+".",
     "The ad photo has been running 26 days and people are seeing it too often. That is the strongest clue.",
     "More of the new leads are not a fit for the shop. The form on the page did not change.",
