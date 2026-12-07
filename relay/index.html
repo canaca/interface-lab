@@ -1025,7 +1025,7 @@ $("ask").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
     if(el.value.trim()===ex.sentence&&S.prompt===ex.sentence&&S.example===ex.id&&!S.empty){toast(ex.pick+" is already the draft. Nothing new was sent.");return}
     el.value=ex.sentence;$("askErr").hidden=true;draftFrom(ex.sentence);return}
   if(b.dataset.guard==="flags"){const id=Object.keys(S.low)[0];if(!id){toast("No steps are flagged.");return}openIssue(id);return}
-  if(b.dataset.guard==="dry"){setTab("test");const tl=$("tl");if(tl)tl.scrollIntoView({block:"nearest"});return}
+  if(b.dataset.guard==="dry"){const already=S.tab==="test";setTab("test");const tl=$("tl");if(tl)tl.scrollIntoView({block:"nearest"});if(already)toast("The dry run is already open. Nothing was sent.");return}
   if(b.dataset.guard==="approve"){showPublish();return}
   if(b.dataset.guard==="versions"){showVersions();return}
   if(b.dataset.ask==="close"){$("askOut").innerHTML=draftSummary();return}
