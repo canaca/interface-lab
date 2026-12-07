@@ -251,10 +251,13 @@ async function bridge(i){const r=ROWS[i];S.view="bridge";S.sel=i;const W=760,H=3
   const lo=Math.min(...geo.map(g=>Math.min(g.a||g.b,g.b)).filter(Boolean))-25,hi=Math.max(...geo.map(g=>Math.max(g.a,g.b)))+12;
   const band=(W-L-R)/6,x=j=>L+band*(j+.5),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
   const color={total:"var(--total)",up:"var(--up)",down:"var(--down)"};
-  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${r.m} bridge: start ${k(r.start)}, new ${sk(r.p[0])}, expansion ${sk(r.p[1])}, contraction ${sk(r.p[2])}, churn ${sk(r.p[3])}, end ${k(r.end)}">
+  const narrow=matchMedia("(max-width:720px)").matches;
+  $("chart").innerHTML=`${i===8&&narrow?`<button type="button" class="btn sm" data-churn="1">See the accounts behind churn</button>`:""}<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${r.m} bridge: start ${k(r.start)}, new ${sk(r.p[0])}, expansion ${sk(r.p[1])}, contraction ${sk(r.p[2])}, churn ${sk(r.p[3])}, end ${k(r.end)}">
     <text x="${L}" y="16" fill="#A38B78" font-size="10">AXIS STARTS AT $${Math.round(lo)}K</text>
     ${geo.map((g,j)=>{const top=g.t==="total"?y(g.b):y(Math.max(g.a,g.b)),bot=g.t==="total"?H-B:y(Math.min(g.a,g.b));const isChurn=g.l==="Churn";
-      return `<g class="${isChurn&&i===8?"mbar":""}" ${isChurn&&i===8?'data-churn="1" tabindex="0" role="button" aria-label="Churn: see accounts"':""}>
+      const hit=isChurn&&i===8&&!narrow;
+      return `<g class="${isChurn&&i===8?"mbar":""}" ${hit?'data-churn="1" tabindex="0" role="button" aria-label="Churn: see accounts"':""}>
+      ${isChurn&&i===8?`<rect x="${x(j)-band*.35}" y="${T}" width="${band*.7}" height="${H-T-B}" fill="transparent"/>`:""}
       <rect class="wf" x="${x(j)-band*.3}" style="y:${bot}px;height:0px" width="${band*.6}" rx="3" fill="${color[g.t]}" fill-opacity="${g.t==="total"?.55:.9}" data-y="${top}" data-h="${Math.max(2,bot-top)}"><title>${g.l}: ${g.t==="total"?k(g.v):sk(g.v)}</title></rect>
       ${j<5?`<line aria-hidden="true" x1="${x(j)+band*.3}" x2="${x(j+1)-band*.3}" y1="${y(g.b)}" y2="${y(g.b)}" stroke="rgba(255,222,190,.25)" stroke-dasharray="3 3"/>`:""}
       <text x="${x(j)}" y="${top-8}" text-anchor="middle" fill="#F4E7D7" font-size="12" class="lbl" opacity="0">${g.t==="total"?k(g.v):sk(g.v)}</text>
@@ -340,9 +343,9 @@ $("tasks").addEventListener("click",e=>{if(e.target.closest("[data-t=showall]"))
   toast(`Removed the task for ${t.acct}`,()=>{S.tasks.splice(i,0,t);store.set(S.tasks);renderTasks();toast("Task restored")})});
 $("tFilter").addEventListener("change",e=>{S.tfilter=e.target.value;renderTasks();toast(`Showing ${S.tfilter} tasks`)});
 $("tExport").addEventListener("click",()=>{if(!S.tasks.length){toast("No tasks to export yet.");return}csv([["account","segment","owner","due","status","reason","note","created"],...S.tasks.map(t=>[t.acct,t.seg,t.owner,t.due,t.done?"done":"open",t.why,t.note,t.created])],"tidewell-winback-tasks.csv");toast(`Exported ${S.tasks.length} tasks as CSV`)});
-$("chart").addEventListener("click",e=>{const c=e.target.closest("[data-churn]");if(c){accounts();return}const g=e.target.closest(".mbar[data-i]");if(g)explain(+g.dataset.i)});
+$("chart").addEventListener("click",e=>{const c=e.target.closest("[data-churn]");if(c){if(S.view==="accounts"){toast("These are the four June accounts. The numbers are a fictional sample.");return}accounts();return}const g=e.target.closest(".mbar[data-i]");if(g)explain(+g.dataset.i)});
 $("months").addEventListener("click",e=>{const b=e.target.closest(".mbtn");if(b)explain(+b.dataset.i)});
-$("chart").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".mbar[data-i]");if(g){e.preventDefault();explain(+g.dataset.i)}const c=e.target.closest("[data-churn]");if(c){e.preventDefault();accounts()}});
+$("chart").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".mbar[data-i]");if(g){e.preventDefault();explain(+g.dataset.i)}const c=e.target.closest("[data-churn]");if(c){e.preventDefault();if(S.view==="accounts"){toast("These are the four June accounts. The numbers are a fictional sample.");return}accounts()}});
 $("demo").addEventListener("change",e=>{D=e.target.value;run++;S.tries=0;build(D==="empty");overview();pIdle();if(D==="loading"||D==="partial"||D==="actionerr")explain(8)});
 overview();pIdle();renderTasks();
 })();

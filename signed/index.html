@@ -53,6 +53,15 @@ h1 span{display:block;font-weight:400;color:var(--muted);font-size:.55em;letter-
 .lay{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media(min-width:900px){.lay.desk{grid-template-columns:minmax(0,1.1fr) minmax(280px,.8fr)}}
 .card{border:1px solid var(--edge);border-radius:16px;padding:14px;background:rgba(255,222,190,.03);min-width:0}
+.panel h2{font-family:var(--sans);font-weight:500;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;text-transform:none;color:var(--cream);line-height:1.2;margin:8px 0 12px}
+.panelgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:700px){.panelgrid{grid-template-columns:minmax(0,1fr)}}
+.panelgrid h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--cream);margin:0 0 4px}
+.panelgrid p,.who p{margin:0}
+.who{margin:8px 0;padding:10px 12px;border:1px solid var(--edge);border-radius:12px}
+.steps{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.steps li span{flex:1 1 180px}
 .phone{max-width:420px}
 @media(min-width:900px){.owner-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}}
 h2{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
@@ -82,6 +91,7 @@ textarea{min-height:88px;resize:vertical}
 .filters .inp,.filters input,.filters select{width:auto;flex:1 1 140px;min-width:0}
 .client{display:block;width:100%;text-align:left;margin:0 0 8px}
 .client small{display:block;color:var(--muted);font-size:13px}
+.client.pri small{color:#3A2A20}
 .note{color:var(--muted);font-size:14px}
 .err{padding:10px 12px;border-radius:12px;background:rgba(240,168,160,.12);color:var(--red)}
 .fielderr{color:var(--red);font-size:14px;margin:4px 0}
@@ -132,6 +142,17 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
     <button class="btn ghost sm" type="button" id="resetBtn">Reset demo</button>
   </header>
   <p class="banner" id="banner"></p>
+  <section class="card panel" aria-labelledby="caseTitle">
+    <span class="tag" id="caseTag"></span>
+    <h2 id="caseTitle"></h2>
+    <div class="panelgrid">
+      <article><h3 id="c1h"></h3><p id="c1p"></p></article>
+      <article><h3 id="c2h"></h3><p id="c2p"></p></article>
+      <article><h3 id="c3h"></h3><p id="c3p"></p></article>
+      <article><h3 id="c4h"></h3><p id="c4p"></p></article>
+    </div>
+    <p class="note" id="caseNote"></p>
+  </section>
   <div id="stage"></div>
   <section class="cs" aria-label="Case study">
     <div>
@@ -248,11 +269,53 @@ en:{
   undone:"Undone. The sample is back one step.",
   loadToast:"Sample loaded.",
   already:"That choice is already selected.",
-  csLede:"The owner finishes five steps on a phone. The agency sees which step is stuck, and why, in the owner's language.",
-  csProblem:"After a small business signs with a marketing agency, the first ad waits on access, a calendar, texting registration, photos, and an approval. The owner often does this on a phone. The agency cannot tell which step is stuck.",
+  caseTag:"Illustrative · not a measured result",
+  caseTitle:"Clients stall between the signature and the first ad",
+  c1h:"The problem",
+  c1p:"After a shop signs, the first ad waits on access, a calendar, texting registration, photos, and an approval. The owner is usually on a phone. The agency cannot see who has to act.",
+  c2h:"The approach",
+  c2p:"Each step says why it matters, what is in the way, and who acts next. The desk can open that person's phone. The whole page switches between English and Spanish.",
+  c3h:"What a person still decides",
+  c3p:"The owner marks access, the calendar, the photos, and the ad. The agency cannot mark those done. A reminder stays on the page, in the owner's language. Nothing is texted.",
+  c4h:"Before and after",
+  c4p:"Illustrative, not a measured result. Before: the agency asks where the client is. After: the desk shows the step, the days, the blocker, and who acts next.",
+  caseNote:"Concept direction. AI-assisted build (Claude, Cursor). Mesa Local, the shops, and the people are fictional. Not tested with owners.",
+  looking:"You are looking at {name}'s phone at {biz}. Sample only. Nothing is texted or emailed.",
+  backDesk:"Back to the desk",
+  showSteps:"Show the steps",
+  hideSteps:"Hide the steps",
+  step1:"Open the Page settings and the ad account settings. This page does not open Facebook.",
+  sawBtn:"I see where to do this",
+  sawToast:"Noted. This page still does not open Facebook.",
+  sawNote:"You noted where to share access. This page does not open Facebook.",
+  didPage:"I shared the Page",
+  didAd:"I shared the ad account",
+  stepsOn:"Steps are on the page.",
+  stepsOff:"Steps are hidden.",
+  whoShow:"Who acts next",
+  whoHide:"Hide who acts next",
+  openPhone:"Open their phone",
+  markFor:"Mark this step done for them",
+  who:{owner:"The owner acts next.",carrier:"The phone carrier acts next.",none:"Nobody is waiting."},
+  whoWhy:{owner:"The agency can leave a reminder. It cannot finish this step.",carrier:"Registration usually takes days. The agency waits with the owner.",none:"The first ad is approved in this sample."},
+  whoMore:{owner:"Access, the calendar, the photos, and the ad approval stay with the owner. A missing login is a reason, not a step the agency can check off.",carrier:"Marking the wait as done would hide it. The page shows the wait instead of pretending the texts are ready.",none:"There is no next step on this sample. Nothing was published."},
+  guard:{owner:"The agency cannot mark this step done. The owner still has to do it. Leave a reminder if you want. Nothing was marked done.",carrier:"Marking this done from the desk would hide the wait. The carrier is still reviewing. Nothing was changed.",none:"This sample is already through the first ad. Nothing was changed."},
+  remindStep:{
+    access:"Next step: share the Facebook Page and the ad account. {reason}The owner still has to do this. Nothing was texted.",
+    calendar:"Next step: connect a booking calendar so the ad has a time to offer. The owner still has to do this. Nothing was texted.",
+    sms:"Next step: register the business phone for texts. The owner still has to submit it. Nothing was texted.",
+    smsWait:"Texting registration is still with the phone carrier. This usually takes days. Nothing was texted.",
+    photos:"Next step: add the logo and 5 job photos. {n} are on the page. The owner still has to add them. Nothing was texted.",
+    ad:"Next step: read the first ad and approve it, or send it back. Nothing is published from this page.",
+    done:"This sample is through the first ad. Nothing is waiting. Nothing was texted."
+  },
+  langNoteEs:"This reminder is in Spanish, the language on their phone.",
+  langNoteEn:"This reminder is in English, the language on their phone.",
+  csLede:"The owner finishes five steps on a phone. The agency sees which step is stuck, who acts next, and can open that phone.",
+  csProblem:"After a small business signs with a marketing agency, the first ad waits on access, a calendar, texting registration, photos, and an approval. The owner often does this on a phone. The agency cannot tell which step is stuck, or who has to act.",
   csUser:"A shop owner who just signed, and the person at the agency who checks who is waiting.",
-  csDecisions:"<ol><li><b>The owner's phone comes first.</b> Five steps, in the order they actually happen, with a plain reason to be stuck.</li><li><b>The whole page switches between English and Spanish.</b> Buttons can grow. Nothing is cut off on purpose.</li><li><b>The guide only explains these steps.</b> It does not invent an answer it does not have.</li><li><b>A reminder stays on the page.</b> It is written in the client's language. Nothing is texted or emailed.</li><li><b>This is not Berth.</b> Berth is a checklist for a software company's new accounts. This is the shop owner's phone, for an agency.</li></ol>",
-  csOutcome:"A working prototype of the phone steps, the guide, the agency desk, undo, and export, with empty, loading, and save-error screens. Not tested with real owners. It makes no claim about how fast an ad goes live.",
+  csDecisions:"<ol><li><b>The owner's phone comes first.</b> Five steps, in the order they actually happen, with a plain reason to be stuck.</li><li><b>The whole page switches between English and Spanish.</b> Buttons can grow. Nothing is cut off on purpose.</li><li><b>The guide only explains these steps.</b> It does not invent an answer it does not have.</li><li><b>The desk says who acts next.</b> It can open that person's phone and leave a reminder in their language. It cannot mark the owner's step done. Rejected: a checklist the agency ticks for the client, and one reminder sentence for every shop.</li><li><b>This is not Berth.</b> Berth is a checklist for a software company's new accounts. This is the shop owner's phone, for an agency.</li></ol>",
+  csOutcome:"A working prototype of the phone steps, the guide, the agency desk, who acts next, undo, and export, with empty, loading, and save-error screens. Not tested with real owners. The before and after above is illustrative. It makes no claim about how fast an ad goes live.",
   csLabel:"Concept. Mesa Local, the shops, and the people are fictional. No prices are shown."
 },
 es:{
@@ -343,11 +406,53 @@ es:{
   undone:"Deshecho. La muestra volvió un paso.",
   loadToast:"Muestra cargada.",
   already:"Esa opción ya está elegida.",
-  csLede:"El dueño completa cinco pasos en el teléfono. La agencia ve qué paso está detenido, y por qué, en el idioma del dueño.",
-  csProblem:"Después de que un negocio pequeño firma con una agencia, el primer anuncio espera por el acceso, un calendario, el registro de textos, las fotos y una aprobación. El dueño suele hacerlo en el teléfono. La agencia no sabe qué paso está detenido.",
+  caseTag:"Ilustrativo · no es un resultado medido",
+  caseTitle:"Los clientes se detienen entre la firma y el primer anuncio",
+  c1h:"El problema",
+  c1p:"Después de firmar, el primer anuncio espera por el acceso, un calendario, el registro de textos, las fotos y una aprobación. El dueño suele estar en el teléfono. La agencia no ve quién tiene que actuar.",
+  c2h:"El enfoque",
+  c2p:"Cada paso dice por qué importa, qué lo detiene y quién actúa después. La mesa puede abrir el teléfono de esa persona. Toda la página cambia entre inglés y español.",
+  c3h:"Lo que una persona todavía decide",
+  c3p:"El dueño marca el acceso, el calendario, las fotos y el anuncio. La agencia no puede marcarlos como listos. El recordatorio se queda en la página, en el idioma del dueño. No se envía ningún texto.",
+  c4h:"Antes y después",
+  c4p:"Ilustrativo, no es un resultado medido. Antes: la agencia pregunta en qué va el cliente. Después: la mesa muestra el paso, los días, el obstáculo y quién actúa después.",
+  caseNote:"Concept direction. AI-assisted build (Claude, Cursor). Mesa Local, the shops, and the people are fictional. Not tested with owners.",
+  looking:"Está viendo el teléfono de {name} en {biz}. Solo es una muestra. No se envía texto ni correo.",
+  backDesk:"Volver a la mesa",
+  showSteps:"Ver los pasos",
+  hideSteps:"Ocultar los pasos",
+  step1:"Abra la configuración de la página y de la cuenta de anuncios. Esta página no abre Facebook.",
+  sawBtn:"Ya veo dónde hacerlo",
+  sawToast:"Anotado. Esta página sigue sin abrir Facebook.",
+  sawNote:"Anotó dónde compartir el acceso. Esta página no abre Facebook.",
+  didPage:"Compartí la página",
+  didAd:"Compartí la cuenta de anuncios",
+  stepsOn:"Los pasos están en la página.",
+  stepsOff:"Los pasos están ocultos.",
+  whoShow:"Quién actúa después",
+  whoHide:"Ocultar quién actúa",
+  openPhone:"Abrir su teléfono",
+  markFor:"Marcar este paso como listo por ellos",
+  who:{owner:"El dueño actúa después.",carrier:"La compañía telefónica actúa después.",none:"Nadie está esperando."},
+  whoWhy:{owner:"La agencia puede dejar un recordatorio. No puede terminar este paso.",carrier:"El registro suele tardar días. La agencia espera con el dueño.",none:"El primer anuncio está aprobado en esta muestra."},
+  whoMore:{owner:"El acceso, el calendario, las fotos y la aprobación del anuncio siguen con el dueño. No tener la contraseña es un motivo, no un paso que la agencia pueda tachar.",carrier:"Marcar la espera como lista la escondería. La página muestra la espera en lugar de fingir que los textos ya están listos.",none:"No hay un paso siguiente en esta muestra. No se publicó nada."},
+  guard:{owner:"La agencia no puede marcar este paso como listo. El dueño todavía tiene que hacerlo. Puede dejar un recordatorio. No se marcó nada.",carrier:"Marcarlo como listo desde la mesa escondería la espera. La compañía telefónica sigue revisando. No se cambió nada.",none:"Esta muestra ya pasó el primer anuncio. No se cambió nada."},
+  remindStep:{
+    access:"Siguiente paso: comparta la página de Facebook y la cuenta de anuncios. {reason}El dueño todavía tiene que hacerlo. No se envió ningún texto.",
+    calendar:"Siguiente paso: conecte un calendario de citas para que el anuncio tenga un horario. El dueño todavía tiene que hacerlo. No se envió ningún texto.",
+    sms:"Siguiente paso: registre el teléfono del negocio para mensajes de texto. El dueño todavía tiene que enviarlo. No se envió ningún texto.",
+    smsWait:"El registro de textos sigue con la compañía telefónica. Suele tardar días. No se envió ningún texto.",
+    photos:"Siguiente paso: agregue el logo y 5 fotos de trabajos. Hay {n} en la página. El dueño todavía tiene que agregarlas. No se envió ningún texto.",
+    ad:"Siguiente paso: lea el primer anuncio y apruébelo, o devuélvalo. Desde aquí no se publica nada.",
+    done:"Esta muestra ya pasó el primer anuncio. No hay nada en espera. No se envió ningún texto."
+  },
+  langNoteEs:"Este recordatorio está en español, el idioma de su teléfono.",
+  langNoteEn:"Este recordatorio está en inglés, el idioma de su teléfono.",
+  csLede:"El dueño completa cinco pasos en el teléfono. La agencia ve qué paso está detenido, quién actúa después, y puede abrir ese teléfono.",
+  csProblem:"Después de que un negocio pequeño firma con una agencia, el primer anuncio espera por el acceso, un calendario, el registro de textos, las fotos y una aprobación. El dueño suele hacerlo en el teléfono. La agencia no sabe qué paso está detenido, ni quién tiene que actuar.",
   csUser:"El dueño de un negocio que acaba de firmar, y la persona de la agencia que revisa quién está esperando.",
-  csDecisions:"<ol><li><b>El teléfono del dueño va primero.</b> Cinco pasos, en el orden real, con un motivo claro si se detiene.</li><li><b>Toda la página cambia entre inglés y español.</b> Los botones pueden crecer. Nada se corta a propósito.</li><li><b>La guía solo explica estos pasos.</b> No inventa una respuesta que no tiene.</li><li><b>El recordatorio se queda en la página.</b> Va en el idioma del cliente. No se envía texto ni correo.</li><li><b>Esto no es Berth.</b> Berth es una lista para las cuentas nuevas de una empresa de software. Esto es el teléfono del dueño, para una agencia.</li></ol>",
-  csOutcome:"Un prototipo funcional de los pasos en el teléfono, la guía, la mesa de la agencia, deshacer y exportar, con pantallas vacía, de carga y de error al guardar. No se probó con dueños reales. No afirma nada sobre qué tan rápido sale un anuncio.",
+  csDecisions:"<ol><li><b>El teléfono del dueño va primero.</b> Cinco pasos, en el orden real, con un motivo claro si se detiene.</li><li><b>Toda la página cambia entre inglés y español.</b> Los botones pueden crecer. Nada se corta a propósito.</li><li><b>La guía solo explica estos pasos.</b> No inventa una respuesta que no tiene.</li><li><b>La mesa dice quién actúa después.</b> Puede abrir el teléfono de esa persona y dejar un recordatorio en su idioma. No puede marcar el paso del dueño como listo. Se rechazó: una lista que la agencia tacha por el cliente, y una sola frase de recordatorio para todos los negocios.</li><li><b>Esto no es Berth.</b> Berth es una lista para las cuentas nuevas de una empresa de software. Esto es el teléfono del dueño, para una agencia.</li></ol>",
+  csOutcome:"Un prototipo funcional de los pasos en el teléfono, la guía, la mesa de la agencia, quién actúa después, deshacer y exportar, con pantallas vacía, de carga y de error al guardar. No se probó con dueños reales. El antes y después de arriba es ilustrativo. No afirma nada sobre qué tan rápido sale un anuncio.",
   csLabel:"Concepto. Mesa Local, los negocios y las personas son ficticios. No se muestran precios."
 }
 };
@@ -379,22 +484,40 @@ function seed(){return [
   {id:"sam",name:"Sam T.",biz:"Northwind Heating",lang:"en",days:0,you:false,cal:"owner",smsName:"Northwind Heating",smsWait:false,access:{page:true,ad:true},photos:["a","b","c","d","e"],adNote:"",adBack:false,stuck:null,
     st:{access:"done",calendar:"done",sms:"done",photos:"done",ad:"done"}}
 ];}
-let D="live",lang="en",view="owner",openStep="access",deskId="elena",q="",filt="all",slang="all",sort="days",sheet=null,draft="",errUsed=false,undo=[],reminders=[],guideOpen=false,guidePick="",guideText="";
+let D="live",lang="en",view="owner",openStep="access",deskId="elena",phoneId="elena",q="",filt="all",slang="all",sort="days",sheet=null,draft="",errUsed=false,undo=[],reminders=[],guideOpen=false,guidePick="",guideText="",stepsOpen=false,whoOpen=false,guardFor="",guardMsg="";
 const L=()=>T[lang];
-function you(){return S.clients.find(c=>c.you)}
+function you(){return S.clients.find(c=>c.id===phoneId)||S.clients.find(c=>c.you)||S.clients[0]}
+function actor(c){if(!c)return "owner";if(STEPS.every(k=>c.st[k]==="done"))return "none";const k=cur(c);if(c.st[k]==="waiting")return "carrier";return "owner"}
+function remindCopy(c){const pack=T[c.lang]||T.en;const k=cur(c);const done=STEPS.every(s=>c.st[s]==="done");
+  let text;
+  if(done)text=pack.remindStep.done;
+  else if(k==="sms"&&c.st.sms==="waiting")text=pack.remindStep.smsWait;
+  else if(k==="access")text=pack.remindStep.access.replace("{reason}",c.reason?(c.reason+" "):"");
+  else if(k==="photos")text=pack.remindStep.photos.replace("{n}",String(c.photos.length));
+  else text=(pack.remindStep[k]||pack.remindStep.done);
+  const ui=L();
+  const langNote=c.lang===lang?"":(c.lang==="es"?ui.langNoteEs:ui.langNoteEn);
+  return {text,langNote}}
 function cur(c){return STEPS.find(k=>c.st[k]!=="done")||"ad"}
 function statusWord(st){const t=L();return st==="done"?t.done:st==="waiting"?t.waiting:st==="stuck"?t.stuck:st==="started"?t.started:t.todo}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 let S={clients:seed()};
 function snap(){undo.push(JSON.stringify({clients:S.clients,reminders,openStep,deskId}));if(undo.length>20)undo.shift();paintUndo()}
 function toast(m,onUndo){const b=$("toastUndo");$("toastMsg").textContent=m;b.hidden=!onUndo;b.onclick=onUndo?()=>{$("toast").classList.remove("on");onUndo()}:null;$("toast").classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>$("toast").classList.remove("on"),3200)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({D,lang,view,openStep,deskId,q,filt,slang,sort,sheet,draft,errUsed,clients:S.clients,reminders,guideOpen,guidePick,guideText}))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(!r||!r.clients)return;({D,lang,view,openStep,deskId,q,filt,slang,sort,sheet,draft,errUsed,reminders,guideOpen,guidePick,guideText}=Object.assign({D,lang,view,openStep,deskId,q,filt,slang,sort,sheet,draft,errUsed,reminders,guideOpen,guidePick,guideText},r));S.clients=r.clients}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({D,lang,view,openStep,deskId,phoneId,q,filt,slang,sort,sheet,draft,errUsed,clients:S.clients,reminders,guideOpen,guidePick,guideText,stepsOpen,whoOpen}))}catch(e){}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(!r||!r.clients)return;({D,lang,view,openStep,deskId,phoneId,q,filt,slang,sort,sheet,draft,errUsed,reminders,guideOpen,guidePick,guideText,stepsOpen,whoOpen}=Object.assign({D,lang,view,openStep,deskId,phoneId,q,filt,slang,sort,sheet,draft,errUsed,reminders,guideOpen,guidePick,guideText,stepsOpen,whoOpen},r));S.clients=r.clients}catch(e){}}
 function failSave(){errUsed=true;sheet=Object.assign({},sheet,{failed:true});render();toast(L().fail);return true}
 function guard(){if(D==="loading"||D==="empty"){toast(D==="loading"?L().loading:L().emptyP);return false}if(D==="saveerr"&&!errUsed&&sheet){failSave();return false}return true}
 function paintChrome(){
   document.documentElement.lang=lang==="es"?"es":"en";
-  $("brandSub").textContent=L().sub;$("banner").textContent=L().banner;$("demo").value=D;
+  const t=L();const c=you();
+  $("brandSub").textContent=t.sub;
+  $("banner").textContent=view==="owner"&&c&&!c.you?t.looking.replace("{name}",c.name).replace("{biz}",c.biz):t.banner;
+  $("demo").value=D;
+  $("caseTag").textContent=t.caseTag;$("caseTitle").textContent=t.caseTitle;
+  $("c1h").textContent=t.c1h;$("c1p").textContent=t.c1p;$("c2h").textContent=t.c2h;$("c2p").textContent=t.c2p;
+  $("c3h").textContent=t.c3h;$("c3p").textContent=t.c3p;$("c4h").textContent=t.c4h;$("c4p").textContent=t.c4p;
+  $("caseNote").textContent=t.caseNote;
   $("langSeg").setAttribute("aria-label",lang==="es"?"Idioma":"Language");
   $("langSeg").innerHTML=[["en","English"],["es","Español"]].map(([v,t])=>`<button type="button" data-act="lang" data-v="${v}" aria-pressed="${lang===v}">${t}</button>`).join("");
   $("viewSeg").setAttribute("aria-label",lang==="es"?"Quién usa esta página":"Who is using this page");
@@ -413,6 +536,7 @@ function ownerHTML(){
   const c=you();const step=openStep&&STEPS.includes(openStep)?openStep:cur(c);openStep=step;const n=STEPS.indexOf(step)+1;
   const rems=reminderFor(c);
   return `<div class="owner-wrap"><div class="card phone"><h2>${esc(t.progress.replace("{n}",n))}</h2>
+    ${c.you?"":`<button class="btn" type="button" data-act="view" data-v="desk">${esc(t.backDesk)}</button>`}
     ${rems.length?`<div class="help"><b>${esc(t.reminderOnPage)}</b><p class="sub">${esc(t.fromAgency)}</p><p>${esc(rems[0].text)}</p><button class="btn sm" type="button" data-act="remdone" data-id="${esc(rems[0].id)}">${esc(t.markDone)}</button></div>`:""}
     <ol class="stepper">${STEPS.map((k,i)=>{const st=c.st[k];return `<li><button type="button" data-act="openstep" data-k="${k}" aria-current="${k===step?"step":"false"}"><span class="n ${st}">${st==="done"?"✓":i+1}</span><span><b>${esc(t.stepNames[k])}</b><span class="sub">${esc(statusWord(st))}${c.stuck===k&&c.reason?" · "+esc(c.reason):""}</span></span></button></li>`}).join("")}</ol>
     ${stepBody(c,step)}</div>
@@ -424,6 +548,8 @@ function stepBody(c,step){
   if(blocked(c,step))return `<p class="q">${esc(t.stepNames[step])}</p><p>${esc(t.locked)}</p><button class="btn" type="button" data-act="openstep" data-k="${cur(c)}">${esc(t.lockedToast)}</button>`;
   if(sheet&&sheet.step===step)return sheetHTML();
   if(step==="access")return `<p class="q">${esc(t.accessH)}</p><p>${esc(t.accessP)}</p>
+    <button class="btn" type="button" data-act="steps">${esc(stepsOpen?t.hideSteps:t.showSteps)}</button>
+    ${stepsOpen?`<ol class="steps"><li><span>${esc(t.step1)}</span><button class="btn sm" type="button" data-act="saw">${esc(t.sawBtn)}</button></li><li><span>${esc(t.pageBox)}</span><button class="btn sm" type="button" data-act="did-page">${esc(t.didPage)}</button></li><li><span>${esc(t.adBox)}</span><button class="btn sm" type="button" data-act="did-ad">${esc(t.didAd)}</button></li></ol>${c.saw?`<p class="note">${esc(t.sawNote)}</p>`:""}`:""}
     <label class="opt"><input type="checkbox" data-box="page" ${c.access.page?"checked":""}> ${esc(t.pageBox)}</label>
     <label class="opt"><input type="checkbox" data-box="ad" ${c.access.ad?"checked":""}> ${esc(t.adBox)}</label>
     <p class="fielderr" id="accErr" hidden>${esc(t.accessNeed)}</p>
@@ -441,7 +567,7 @@ function stepBody(c,step){
     <div class="row"><button class="btn pri" type="button" data-act="sms-go">${esc(t.smsGo)}</button><button class="btn ghost" type="button" data-act="stuck">${esc(t.stuckBtn)}</button></div>`}
     ${stuckBox(c,"sms")}`;
   if(step==="photos")return `<p class="q">${esc(t.photoH)}</p><p>${esc(t.photoP)}</p>
-    <div class="photos">${c.photos.map((src,i)=>`<div class="ph"><img alt="${esc(t.photoH)} ${i+1}" src="${src}"><button class="btn sm ghost" type="button" data-act="photo-x" data-i="${i}">${esc(t.photoRemove)}</button></div>`).join("")}</div>
+    <div class="photos">${c.photos.map((src,i)=>{const url=String(src).startsWith("data:")?src:swatch(i);return `<div class="ph"><img alt="${esc(t.photoH)} ${i+1}" src="${url}"><button class="btn sm ghost" type="button" data-act="photo-x" data-i="${i}">${esc(t.photoRemove)}</button></div>`}).join("")}</div>
     <p class="note">${esc(t.photoNeed.replace("{n}",c.photos.length))}</p>
     <div class="row"><label class="btn file">${esc(t.photoAdd)}<input id="photoFile" type="file" accept="image/*" aria-label="${esc(t.photoAdd)}"></label><button class="btn" type="button" data-act="photo-sample">${esc(t.photoSample)}</button><button class="btn ghost" type="button" data-act="stuck">${esc(t.stuckBtn)}</button></div>
     ${stuckBox(c,"photos")}`;
@@ -455,6 +581,7 @@ function stuckBox(c,step){const t=L();if(c.stuck!==step||c._ask!==step)return c.
   return `<div class="help"><b>${esc(t.stuckTitle)}</b>${t.reasons.map(([k,lab])=>`<button class="btn sm" type="button" data-act="reason" data-k="${k}" style="margin-top:8px">${esc(lab)}</button>`).join("")}</div>`;
 }
 function sheetHTML(){const t=L();const failed=sheet.failed;return `<div class="help"><p class="q">${esc(sheet.q)}</p>
+  ${sheet.preview?`<p>${esc(sheet.preview)}</p>${sheet.langNote?`<p class="note">${esc(sheet.langNote)}</p>`:""}`:""}
   ${sheet.note?`<label for="sheetNote">${esc(t.adNote)}</label><textarea id="sheetNote">${esc(draft)}</textarea><p class="fielderr" id="sheetErr" ${failed?"":"hidden"}>${esc(t.adNoteErr)}</p>`:""}
   <div class="row"><button class="btn pri" type="button" data-act="confirm">${esc(failed?t.tryAgain:t.confirm)}</button><button class="btn ghost" type="button" data-act="cancel">${esc(t.cancel)}</button></div></div>`;
 }
@@ -488,10 +615,19 @@ function deskHTML(){
     <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="exportBtn">${esc(t.export)}</button><button class="btn sm" type="button" id="copyBtn">${esc(t.copy)}</button><button class="btn sm ghost" type="button" id="undoBtn" ${undo.length?"":"disabled"}>${esc(t.undo)}</button></div>
     </section>${c?deskDetail(c):""}</div>`;
 }
+function whoBlock(c){const t=L();const kind=actor(c);
+  return `<div class="who"><b>${esc(t.who[kind])}</b><p class="sub">${esc(t.whoWhy[kind])}</p>
+    ${whoOpen?`<p>${esc(t.whoMore[kind])}</p>`:""}
+    <div class="row"><button class="btn sm" type="button" data-act="who">${esc(whoOpen?t.whoHide:t.whoShow)}</button>
+      <button class="btn sm" type="button" data-act="phone" data-id="${esc(c.id)}">${esc(t.openPhone)}</button>
+      <button class="btn sm" type="button" data-act="markfor" data-id="${esc(c.id)}">${esc(t.markFor)}</button></div>
+    ${guardFor===c.id&&guardMsg?`<p class="note">${esc(guardMsg)}</p>`:""}</div>`;
+}
 function deskDetail(c){const t=L();const k=cur(c);const rems=reminders.filter(r=>r.clientId===c.id);
-  return `<section class="card"><h2>${esc(c.biz)}</h2><p>${esc(c.name)} · ${c.lang==="es"?esc(t.lEs):esc(t.lEn)}</p>
+  return `<section class="card"><h2>${esc(c.biz)}</h2><p>${esc(c.name)} · ${c.lang==="es"?esc(t.lEs):esc(t.lEn)} · ${esc(t.days.replace("{n}",c.days))}</p>
     <p><b>${esc(t.stepNames[k])}</b> · ${esc(statusWord(c.st[k]))}</p>
     <p class="note">${esc(c.reason|| (lang==="es"?"No hay un motivo escrito.":"No reason is written down."))}</p>
+    ${whoBlock(c)}
     ${sheet&&sheet.kind==="remind"&&sheet.id===c.id?sheetHTML():`<button class="btn pri" type="button" data-act="remind" data-id="${c.id}">${esc(t.remind)}</button>`}
     ${rems.length?`<div class="help"><b>${esc(t.reminderOnPage)}</b>${rems.map(r=>`<p>${esc(r.text)} ${r.done?"· "+esc(t.done):""}</p>${r.done?"":`<button class="btn sm" type="button" data-act="remdone" data-id="${esc(r.id)}">${esc(t.markDone)}</button>`}`).join("")}</div>`:""}
     </section>`;
@@ -505,7 +641,7 @@ function apply(){
   else if(k==="sms"){c.smsWait=true;c.st.sms="waiting";c.stuck=null}
   else if(k==="ad"){c.st.ad="done";c.stuck=null}
   else if(k==="adback"){c.adBack=true;c.adNote=draft.trim();c.st.ad="stuck";c.reason=c.adNote}
-  else if(k==="remind"){const who=S.clients.find(x=>x.id===sheet.id);reminders.unshift({id:"r"+Date.now(),clientId:who.id,text:T[who.lang].remindBody[who.lang]||T.en.remindBody[who.lang],done:false})}
+  else if(k==="remind"){const who=S.clients.find(x=>x.id===sheet.id);reminders.unshift({id:"r"+Date.now(),clientId:who.id,text:sheet.preview||remindCopy(who).text,done:false})}
   sheet=null;draft="";render();toast(L().saved,doUndo);
 }
 function doUndo(){const raw=undo.pop();if(!raw)return;const p=JSON.parse(raw);S.clients=p.clients;reminders=p.reminders;openStep=p.openStep;deskId=p.deskId;sheet=null;render();toast(L().undone)}
@@ -518,6 +654,13 @@ document.body.addEventListener("click",e=>{
   if(a==="openstep"){const k=b.dataset.k;if(k===openStep&&view==="owner"){toast(t.stepNames[k]+" · "+statusWord(you().st[k]));return}openStep=k;view="owner";render();return}
   if(a==="stuck"){const c=you();c._ask=openStep;c.stuck=openStep;render();return}
   if(a==="reason"){if(D==="saveerr"&&!errUsed){errUsed=true;toast(t.fail);return}snap();const c=you();const lab=t.reasons.find(r=>r[0]===b.dataset.k);c.stuck=openStep;c.reason=lab?lab[1]:"";c.st[openStep]="stuck";c._ask=null;render();toast(t.stuckSet,doUndo);return}
+  if(a==="steps"){stepsOpen=!stepsOpen;render();toast(stepsOpen?t.stepsOn:t.stepsOff);return}
+  if(a==="saw"){const c=you();if(c.saw){toast(t.already);return}c.saw=true;render();toast(t.sawToast);return}
+  if(a==="did-page"){const c=you();if(c.access.page){toast(t.already);return}c.access.page=true;render();toast(t.pageBox);return}
+  if(a==="did-ad"){const c=you();if(c.access.ad){toast(t.already);return}c.access.ad=true;render();toast(t.adBox);return}
+  if(a==="who"){whoOpen=!whoOpen;render();return}
+  if(a==="phone"){phoneId=b.dataset.id;view="owner";const c=you();openStep=cur(c);guardMsg="";render();toast(t.looking.replace("{name}",c.name).replace("{biz}",c.biz));return}
+  if(a==="markfor"){const c=S.clients.find(x=>x.id===b.dataset.id);const kind=actor(c);guardFor=c.id;guardMsg=t.guard[kind];render();toast(guardMsg);return}
   if(a==="access-go"){const c=you();if(!(c.access.page&&c.access.ad)){$("accErr").hidden=false;return}openSheet("access","access",t.confirmAccess);return}
   if(a==="cal-go"){const c=you();if(!c.cal){$("calErr").hidden=false;return}const name=c.cal==="jobs"?t.calJobs:t.calOwner;openSheet("cal","calendar",t.confirmCal.replace("{name}",name));return}
   if(a==="sms-go"){const v=($("smsName").value||"").trim();if(v.length<2){$("smsErr").hidden=false;return}you().smsName=v;openSheet("sms","sms",t.confirmSms);return}
@@ -530,7 +673,7 @@ document.body.addEventListener("click",e=>{
   if(a==="cancel"){sheet=null;render();toast(lang==="es"?"Cancelado. No se guardó nada.":"Canceled. Nothing was saved.");return}
   if(a==="guide"){guidePick=b.dataset.k;guideOpen=true;render();const ans=GUIDE[lang].find(g=>g[0]===guidePick);toast(ans?ans[1]:t.why);return}
   if(a==="pick"){deskId=b.dataset.id;render();return}
-  if(a==="remind"){const who=S.clients.find(x=>x.id===b.dataset.id);sheet={kind:"remind",step:"desk",id:who.id,q:t.remindQ,note:false,failed:false};view="desk";render();return}
+  if(a==="remind"){const who=S.clients.find(x=>x.id===b.dataset.id);const copy=remindCopy(who);sheet={kind:"remind",step:"desk",id:who.id,q:t.remindQ,preview:copy.text,langNote:copy.langNote,note:false,failed:false};view="desk";render();return}
   if(a==="remdone"){snap();const r=reminders.find(x=>x.id===b.dataset.id);if(r)r.done=true;render();toast(t.saved,doUndo);return}
   if(a==="clear"){q="";filt="all";slang="all";render();toast(lang==="es"?"Filtros quitados.":"Filters cleared.");return}
 });
@@ -538,7 +681,7 @@ document.body.addEventListener("change",e=>{
   const c=you();const t=e.target;
   if(t.dataset&&t.dataset.box){if(D!=="live"&&D!=="saveerr"){toast(L().loading);t.checked=!t.checked;return}c.access[t.dataset.box]=t.checked;save();toast(t.checked?L().saved: (lang==="es"?"Casilla quitada.":"Box cleared."));return}
   if(t.name==="cal"){if(c.cal===t.value){toast(L().already);return}c.cal=t.value;save();toast(t.value==="jobs"?L().calJobs:L().calOwner);return}
-  if(t.id==="photoFile"&&t.files&&t.files[0]){const f=t.files[0];if(D==="saveerr"&&!errUsed){errUsed=true;toast(L().fail);return}if(c.photos.length>=5){toast(L().photoFull);return}const rd=new FileReader();rd.onload=()=>{snap();c.photos.push(rd.result);if(c.photos.length>=5){c.st.photos="done";c.stuck=null;openStep="ad"}else c.st.photos="doing";render();toast(L().saved,doUndo)};rd.readAsDataURL(f);return}
+  if(t.id==="photoFile"&&t.files&&t.files[0]){const f=t.files[0];if(D==="saveerr"&&!errUsed){errUsed=true;toast(L().fail);return}if(c.photos.length>=5){toast(L().photoFull);return}const rd=new FileReader();rd.onload=()=>{snap();c.photos.push(rd.result);if(c.photos.length>=5){c.st.photos="done";c.stuck=null;openStep="ad"}else c.st.photos="started";render();toast(L().saved,doUndo)};rd.readAsDataURL(f);return}
   if(t.id==="df"){filt=t.value;render();toast(t.options[t.selectedIndex].text);return}
   if(t.id==="dl"){slang=t.value;render();toast(t.options[t.selectedIndex].text);return}
   if(t.id==="ds"){sort=t.value;render();toast(t.options[t.selectedIndex].text);return}
@@ -551,7 +694,7 @@ document.body.addEventListener("input",e=>{
 });
 $("demo").addEventListener("change",e=>{D=e.target.value;sheet=null;errUsed=false;if(D==="empty"){/* keep data, hide it */}render();
   toast(D==="loading"?L().loading:D==="empty"?L().emptyP:D==="saveerr"?(lang==="es"?"La próxima vez que guarde, va a fallar. La nota se queda.":"The next save will fail. Your note stays."): (lang==="es"?"Muestra en vivo.":"Live sample."));});
-$("resetBtn").addEventListener("click",()=>{localStorage.removeItem(KEY);D="live";lang="en";view="owner";openStep="access";deskId="elena";q="";filt="all";slang="all";sort="days";sheet=null;draft="";errUsed=false;undo=[];reminders=[];guidePick="";guideText="";S.clients=seed();render();toast(L().reset)});
+$("resetBtn").addEventListener("click",()=>{localStorage.removeItem(KEY);D="live";lang="en";view="owner";openStep="access";deskId="elena";phoneId="elena";q="";filt="all";slang="all";sort="days";sheet=null;draft="";errUsed=false;undo=[];reminders=[];guidePick="";guideText="";stepsOpen=false;whoOpen=false;guardFor="";guardMsg="";S.clients=seed();render();toast(L().reset)});
 $("stage").addEventListener("click",e=>{
   if(e.target.id==="exportBtn"||e.target.closest&&e.target.closest("#exportBtn")){const rows=list();if(!rows.length){toast(L().nothingExport);return}
     const head=["fictional","business","person","language","step","status","days_stuck","reason"];

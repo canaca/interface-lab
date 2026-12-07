@@ -716,7 +716,7 @@ document.body.addEventListener("click",e=>{
   if(e.target.closest("#planCheck")){if(!S.drafted){draftPlan();return}S.showCheck=true;S.showVers=false;paintPlan();const blocks=blockers();toast(blocks.length?blocks[0]:"Ready for a person to mark this week. Nothing is emailed.");return}
   if(e.target.closest("#planVers")){if(D==="loading"||D==="empty"){toast(D==="loading"?"This is the loading screen. Switch back to Live book to see versions.":"The book is empty. Load the sample book to see versions.");return}S.showVers=!S.showVers;S.showCheck=false;paintPlan();return}
   if(e.target.closest("#planMark")){markPlan();return}
-  if(e.target.closest("#planDiff")){S.showDiff=true;paintPlan();return}
+  if(e.target.closest("#planDiff")){if(S.showDiff){toast("Those changes are already listed. Nothing was emailed.");return}S.showDiff=true;paintPlan();return}
   if(e.target.closest("#planBack")){rollbackPlan();return}
   const flag=e.target.closest("[data-flag]");
   if(flag){snap();S.checked[flag.dataset.flag]=!S.checked[flag.dataset.flag];paintPlan();saveKeel();toast(S.checked[flag.dataset.flag]?"Checked. You can undo that.":"Check removed.",true);return}

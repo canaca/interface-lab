@@ -331,7 +331,8 @@ let FLOOR={visible:true},orbit={theta:0,phi:1.1,r:27,look:null},overview=null;
 let focusCam=()=>{},PINS=[],rings=[],M={},ringBMat=null,ringBColor=null;
 let t2Ready=true,boardReady=true;
 let baseR=()=>27,V=(x,y,z)=>({x,y,z,clone(){return {x,y,z}},lerp(){return this}});
-let frame=()=>{};
+let frame=()=>{},frameQueued=false;
+function queueFrame(){if(frameQueued)return;frameQueued=true;requestAnimationFrame(()=>{frameQueued=false;frame()})}
 async function boot3d(){
 if(narrow)return;
 if(bootP){toast("The 3D model is already loading, or it is already on screen.");return bootP}
@@ -496,7 +497,7 @@ function size(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHe
 new ResizeObserver(size).observe(canvas);size();
 let drag=null,lastInput=0;
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
-canvas.addEventListener("pointerdown",e=>{if(S.mode==="film")return;if(S.mode==="intro")endIntro();drag={x:e.clientX,y:e.clientY,t:orbit.theta,p:orbit.phi,moved:0};canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing"});
+canvas.addEventListener("pointerdown",e=>{if(S.mode==="film")return;if(S.mode==="intro")endIntro();drag={x:e.clientX,y:e.clientY,t:orbit.theta,p:orbit.phi,moved:0};canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";queueFrame()});
 canvas.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
   orbit.theta=drag.t+dx*.005;orbit.phi=THREE.MathUtils.clamp(drag.p-dy*.004,.55,1.42);lastInput=performance.now()});
 canvas.addEventListener("pointerup",e=>{canvas.style.cursor="grab";const d=drag;drag=null;if(!d||d.moved>5||S.mode!=="orbit")return;
@@ -504,7 +505,7 @@ canvas.addEventListener("pointerup",e=>{canvas.style.cursor="grab";const d=drag;
   const r=canvas.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
   const h=ray.intersectObjects(scene.children,true).find(x=>x.object.isMesh);
   if(h&&h.point.distanceTo(BUSH_B)<2.4&&W.alert&&W.state==="alert")investigate()});
-canvas.addEventListener("wheel",e=>{if(S.mode!=="orbit")return;e.preventDefault();orbit.r=THREE.MathUtils.clamp(orbit.r+e.deltaY*.02,8,44)},{passive:false});
+canvas.addEventListener("wheel",e=>{if(S.mode!=="orbit")return;e.preventDefault();orbit.r=THREE.MathUtils.clamp(orbit.r+e.deltaY*.02,8,44);queueFrame()},{passive:false});
 
 /* ---------- loop + adaptive quality ---------- */
 const clock=new THREE.Clock(),v3=new THREE.Vector3();
@@ -515,7 +516,7 @@ function adapt(raw){if(!renderer||Q.checks>=4)return;Q.n++;Q.acc+=raw;if(Q.n<120
   if(gtao&&ms<12&&!Q.hi&&Q.level===0&&canvas.clientWidth>=1100){Q.hi=true;gtao.enabled=true;return}
   if(ms>24){if(Q.hi&&gtao){Q.hi=false;gtao.enabled=false;return}Q.level=Math.min(2,Q.level+1);
     if(Q.level===2){renderer.setPixelRatio(1);size();key.shadow.mapSize.set(1024,1024);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null}}}}
-frame=function(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math.min(raw,.05),t=clock.elapsedTime;adapt(raw);
+frame=function(){const raw=clock.getDelta(),dt=Math.min(raw,.05),t=clock.elapsedTime;adapt(raw);
   if(S.playing&&S.mode!=="film")S.hour=(S.hour+dt*.05)%24;
   let target;
   if(S.mode==="intro"){S.t+=dt;if(S.t>6&&!$("hud").classList.contains("on"))reveal(true);if(S.t>=7)endIntro();target=filmCam(Math.min(S.t,6.5))}
@@ -535,7 +536,9 @@ frame=function(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math
   rings.forEach(r=>{const p=((t*.45+r.phase)%1);r.r.position.y=.5+p*2.9;r.r.scale.setScalar(1+Math.sin(p*Math.PI)*.15);r.r.visible=!reduce});
   led.visible=Math.sin(t*3)>0;
   PINS.forEach(p=>{const q=project(p.p);p.el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;p.el.classList.toggle("below",q.y<150);if(!q.vis)p.el.style.opacity=0});
-  if(composer)composer.render();else renderer.render(scene,cam)}
+  if(composer)composer.render();else renderer.render(scene,cam);
+  const busy=!reduce||S.mode==="film"||S.mode==="intro"||S.playing||!!drag||countFrom!=null;
+  if(busy)queueFrame()}
 
 /* ---------- gold circuit board: feeders, substation chips, energy pulses ---------- */
 let boardTick=null;
@@ -705,7 +708,7 @@ function drawCurve(){const svg=$("curveSvg"),w=$("curve").clientWidth||800,h=52;
 {const cv=$("curve");let d=false;const set=e=>{const r=cv.getBoundingClientRect();S.hour=clamp((e.clientX-r.left)/r.width*24,0,23.99);setPlay(false);liveTick()};
  cv.addEventListener("pointerdown",e=>{d=true;cv.setPointerCapture(e.pointerId);set(e)});cv.addEventListener("pointermove",e=>{if(d)set(e)});cv.addEventListener("pointerup",()=>d=false);
  cv.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){S.hour=(S.hour+(e.key==="ArrowRight"?.25:-.25)+24)%24;setPlay(false);liveTick()}})}
-function setPlay(p){S.playing=p;$("play").textContent=p?"❚❚ Pause":"▶ Play"}
+function setPlay(p){S.playing=p;$("play").textContent=p?"❚❚ Pause":"▶ Play";if(p)queueFrame()}
 setPlay(S.playing);
 $("play").addEventListener("click",()=>setPlay(!S.playing));
 let tt;function toast(m,warn){const t=$("toast");t.textContent=m;t.classList.toggle("warn",!!warn);t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3000)}
@@ -724,7 +727,7 @@ function endIntro(){S.mode="orbit";$("skip").hidden=true;if(!$("hud").classList.
 const FILM=[[6,()=>reveal(true)],[7.4,()=>raiseAlert()],[9.2,()=>investigate(true)],[10.6,()=>chooseAction("dispatch")],[11.2,()=>confirmAction(true)],[12.9,()=>$("endcard").classList.add("on")]];
 let filmNext=0;
 function filmReset(){S.t=0;filmNext=0;reveal(false);$("endcard").classList.remove("on");resetWorkflow();D="live";$("demo").value="live";W.state="empty";renderPanel();S.hour=14;renderStatus()}
-function startFilm(){S.mode="film";stage.classList.add("film");$("skip").hidden=true;clearTimeout(alertTimer);filmReset();toast("Film mode plays a 15-second loop. Press Esc to exit.")}
+function startFilm(){S.mode="film";stage.classList.add("film");$("skip").hidden=true;clearTimeout(alertTimer);filmReset();queueFrame();toast("Film mode plays a 15-second loop. Press Esc to exit.")}
 function exitFilm(){stage.classList.remove("film");$("endcard").classList.remove("on");endIntro()}
 $("filmBtn").addEventListener("click",async()=>{if(!narrow)await boot3d();startFilm()});
 $("load3d").addEventListener("click",()=>boot3d());
@@ -738,15 +741,16 @@ S.mode="orbit";$("skip").hidden=true;checkBoot();reveal(true);
 {
   let prev=performance.now();
   frame=function(){
-    requestAnimationFrame(frame);
     const now=performance.now(),dt=Math.min((now-prev)/1000,.05);prev=now;
     if(S.playing&&S.mode!=="film")S.hour=(S.hour+dt*.05)%24;
     if(S.mode==="film"){S.t+=dt;while(filmNext<FILM.length&&S.t>=FILM[filmNext][0]){FILM[filmNext][1]();filmNext++}if(S.t>=15)filmReset()}
     if(countFrom!=null){const c=Math.min(1,(now-countFrom)/1300);renderStatus(1-Math.pow(1-c,3));if(c>=1)countFrom=null}
     else if(now/1000-lastTick>.3){lastTick=now/1000;liveTick()}
+    const busy=!reduce||S.mode==="film"||S.playing||countFrom!=null;
+    if(busy)queueFrame();
   };
 }
-renderPanel();renderStatus();renderPins();frame();
+renderPanel();renderStatus();renderPins();queueFrame();
 </script>
 </body>
 </html>
