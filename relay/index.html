@@ -958,6 +958,7 @@ function draftSummary(){if(S.empty)return "";
   return `<div class="sheet"><div class="q">${esc(S.flowTitle||"This draft")}</div><p class="sub" style="margin:0">${esc(S.biz)} · ${esc(S.leadName)}, fictional. First step: ${esc(send)}. Channels: ${esc(ch)}. Branches: replied, no reply, or booked. ${n?n+" step"+(n===1?"":"s")+" still to review.":"No open flags."} Nothing is sent.</p></div>`}
 function draftFrom(raw){const text=String(raw||"").trim();const err=$("askErr");
   if(!text){err.hidden=false;err.textContent="Write what the follow-up should do. Nothing was drafted.";$("askIn").focus();return}
+  if(!S.empty && text===S.prompt){toast("That sentence is already the draft. Nothing new was sent.");return}
   err.hidden=true;if(S.running)stopRun();const ex=matchExample(text);if(ex)loadExample(ex.id);else S.example="custom";
   S.prompt=text;applySentence(text);S.empty=false;S.campaign="approved";S.state="live";
   if($("demo").value==="empty"||$("demo").value==="loading"||$("demo").value==="pending")$("demo").value="live";
