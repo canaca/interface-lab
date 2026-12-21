@@ -206,7 +206,7 @@ pre.code .k{color:var(--accent)} pre.code .s{color:var(--cream)} pre.code .n{col
 .langseg{display:flex;gap:8px;flex-wrap:wrap}
 .langseg button{min-height:44px}
 .langseg button[aria-pressed=true]{border-color:var(--accent);color:var(--cream)}
-@media (max-width:760px){.grid,.ibox{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.wire,.packet{display:none}}
+@media (max-width:760px){.grid,.ibox{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px;min-height:168px}.wire,.packet{display:none}}
 
 /* 44px targets */
 button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
@@ -607,7 +607,7 @@ function restore(s){fresh();msg("Acme Dental","cust",TICKET);Object.assign(W,{de
   W.gateLi=W.log.find(i=>i.title==="Refund duplicate charge");source(1,"Billing record · INV-2209","Two $249.00 charges on Sep 3, two minutes apart, same invoice.");source(2,"Refund Policy · §2.1","Duplicate charges are refunded in full. Refunds over $200 need a person to approve.");
   msg("Kestrel","agent",s.decision==="approved"?refundSaid(s.amount,false):"No refund made. I drafted a reply asking for a statement.");draftBox(s.sent);renderTrace();stats();$("sEl").textContent=Number.isFinite(Number(s.secs))?s.secs+"s":"n/a";done(s.sent);toast("Restored your last run of this ticket.")}
 const saved=store.get(KEY);
-if(saved)restore(saved);else{showLoading();setTimeout(()=>{if(D==="live"&&W.state==="loading")showReady()},reduce?0:900)}
+if(saved)restore(saved);else showReady()
 })();
 
 </script>
