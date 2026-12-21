@@ -231,7 +231,7 @@ function overview(){S.view="overview";const W=760,H=330,L=56,R=16,T=16,mid=190,B
   const path=ROWS.map((r,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(r.end).toFixed(1)).join(" ");
   const ticks=[lo+10,(lo+hi)/2,hi-10].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,222,190,.07)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" fill="#A38B78" font-size="10.5">$${Math.round(v)}K</text>`).join("");
   const narrow=matchMedia("(max-width:720px)").matches;
-  const bars=ROWS.map((r,i)=>{const neg=r.net<0,sel=i===S.sel&&D!=="empty";const hit=narrow?"":' tabindex="0" role="button"';return `<g class="mbar" data-i="${i}"${hit} aria-label="${r.m}: net ${sk(r.net)}. Explain."><rect x="${x(i)-band/2}" y="${T}" width="${band}" height="${H-T}" fill="transparent"/>
+  const bars=ROWS.map((r,i)=>{const neg=r.net<0,sel=i===S.sel&&D!=="empty";return `<g class="mbar" data-i="${i}" tabindex="0" role="button" aria-label="${r.m}: net ${sk(r.net)}. Explain."><rect x="${x(i)-band/2}" y="${T}" width="${band}" height="${H-T}" fill="transparent"/>
     <rect x="${x(i)-band*.22}" y="${neg?nz:ny(r.net)}" width="${band*.44}" height="${Math.abs(ny(r.net)-nz)}" rx="3" fill="${neg?"var(--down)":"var(--up)"}" fill-opacity="${sel?1:.55}"><title>${r.m}: net ${sk(r.net)}</title></rect>
     <text x="${x(i)}" y="${H-10}" text-anchor="middle" fill="${sel?"#F4E7D7":"#A38B78"}" font-size="11" font-weight="${sel?600:400}">${r.m}</text></g>`}).join("");
   const j=ROWS[8];
@@ -255,7 +255,7 @@ async function bridge(i){const r=ROWS[i];S.view="bridge";S.sel=i;const W=760,H=3
   $("chart").innerHTML=`${i===8&&narrow?`<button type="button" class="btn sm" data-churn="1">See the accounts behind churn</button>`:""}<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${r.m} bridge: start ${k(r.start)}, new ${sk(r.p[0])}, expansion ${sk(r.p[1])}, contraction ${sk(r.p[2])}, churn ${sk(r.p[3])}, end ${k(r.end)}">
     <text x="${L}" y="16" fill="#A38B78" font-size="10">AXIS STARTS AT $${Math.round(lo)}K</text>
     ${geo.map((g,j)=>{const top=g.t==="total"?y(g.b):y(Math.max(g.a,g.b)),bot=g.t==="total"?H-B:y(Math.min(g.a,g.b));const isChurn=g.l==="Churn";
-      const hit=isChurn&&i===8&&!narrow;
+      const hit=isChurn&&i===8;
       return `<g class="${isChurn&&i===8?"mbar":""}" ${hit?'data-churn="1" tabindex="0" role="button" aria-label="Churn: see accounts"':""}>
       ${isChurn&&i===8?`<rect x="${x(j)-band*.35}" y="${T}" width="${band*.7}" height="${H-T-B}" fill="transparent"/>`:""}
       <rect class="wf" x="${x(j)-band*.3}" style="y:${bot}px;height:0px" width="${band*.6}" rx="3" fill="${color[g.t]}" fill-opacity="${g.t==="total"?.55:.9}" data-y="${top}" data-h="${Math.max(2,bot-top)}"><title>${g.l}: ${g.t==="total"?k(g.v):sk(g.v)}</title></rect>
@@ -343,7 +343,7 @@ $("tasks").addEventListener("click",e=>{if(e.target.closest("[data-t=showall]"))
   toast(`Removed the task for ${t.acct}`,()=>{S.tasks.splice(i,0,t);store.set(S.tasks);renderTasks();toast("Task restored")})});
 $("tFilter").addEventListener("change",e=>{S.tfilter=e.target.value;renderTasks();toast(`Showing ${S.tfilter} tasks`)});
 $("tExport").addEventListener("click",()=>{if(!S.tasks.length){toast("No tasks to export yet.");return}csv([["account","segment","owner","due","status","reason","note","created"],...S.tasks.map(t=>[t.acct,t.seg,t.owner,t.due,t.done?"done":"open",t.why,t.note,t.created])],"tidewell-winback-tasks.csv");toast(`Exported ${S.tasks.length} tasks as CSV`)});
-$("chart").addEventListener("click",e=>{const c=e.target.closest("[data-churn]");if(c){if(S.view==="accounts"){toast("These are the four June accounts. The numbers are a fictional sample.");return}accounts();return}const g=e.target.closest(".mbar[data-i]");if(g)explain(+g.dataset.i)});
+$("chart").addEventListener("click",e=>{let c=e.target.closest("[data-churn]");if(!c){const svg=e.target.closest("svg");if(svg){c=[...svg.querySelectorAll("[data-churn]")].find(b=>{const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom})||null}}if(c){if(S.view==="accounts"){toast("These are the four June accounts. The numbers are a fictional sample.");return}accounts();return}let g=e.target.closest(".mbar[data-i]");if(!g){const svg=e.target.closest("svg");if(svg){g=[...svg.querySelectorAll(".mbar[data-i]")].find(b=>{const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom})||null}}if(g)explain(+g.dataset.i)});
 $("months").addEventListener("click",e=>{const b=e.target.closest(".mbtn");if(b)explain(+b.dataset.i)});
 $("chart").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".mbar[data-i]");if(g){e.preventDefault();explain(+g.dataset.i)}const c=e.target.closest("[data-churn]");if(c){e.preventDefault();if(S.view==="accounts"){toast("These are the four June accounts. The numbers are a fictional sample.");return}accounts()}});
 $("demo").addEventListener("change",e=>{D=e.target.value;run++;S.tries=0;build(D==="empty");overview();pIdle();if(D==="loading"||D==="partial"||D==="actionerr")explain(8)});

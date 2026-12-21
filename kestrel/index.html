@@ -24,7 +24,7 @@
 <style>[hidden]{display:none!important}body{margin:0;background:#0F0C0A}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=optional">
 <style>
 /* Interface Lab base: warm dark glass system shared with Valley Grid. One accent (teal), orange for anything that needs a person. */
 :root{
@@ -115,7 +115,7 @@ pre.code .k{color:var(--accent)} pre.code .s{color:var(--cream)} pre.code .n{col
 
 /* Layout: run pipeline across the top (the product in one picture), then thread | trace | inspector. */
 .pipe{padding:16px 20px 14px}
-.flow{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;align-items:start}
+.flow{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;align-items:start;min-height:92px}
 .node{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;z-index:1;background:none;border:0;padding:4px 2px 6px;border-radius:12px;color:inherit;font:inherit;cursor:pointer}
 .node:hover .nl{color:var(--cream)}
 .node:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

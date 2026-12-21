@@ -317,6 +317,7 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
           <input id="q" type="search" placeholder="Search the sample book" aria-label="Search the sample book" style="min-height:44px;flex:1;min-width:160px;border-radius:8px;border:1px solid var(--edge-2);background:#120E0B;padding:8px 10px">
           <button class="btn" type="button" id="exportBtn">Export CSV</button>
         </div>
+        <p class="stat" id="bookScrollNote">The sample book can scroll sideways if a column is off screen.</p>
         <div class="scroll" tabindex="0" role="region" aria-label="Sample book, scrolls sideways if needed">
           <table id="book">
             <thead><tr>
@@ -790,6 +791,15 @@ $("demo").addEventListener("change",e=>{
   document.querySelectorAll(".comp").forEach(root=>{root.dataset.state=map[v];apply(root)});
   paintChips();paintBook();paintSteps();paintLang();paintBadge();paintLens();
   toast(v==="live"?"Live samples.":v==="empty"?"Empty preview. The lists have no rows.":v==="loading"?"Loading preview. Actions wait.": "Error preview. The next sample save fails until you try again.");
+});
+document.querySelectorAll(".scroll[tabindex='0']").forEach((region)=>{
+  region.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,textarea"))return;const note=document.getElementById("bookScrollNote");if(note&&region.getAttribute("aria-label").startsWith("Sample book"))note.textContent="Sample book focused. Use the arrow keys if a column is off screen.";toast("This table can scroll. Use the arrow keys if a column is off screen.")});
+  region.addEventListener("keydown",e=>{
+    if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+    e.preventDefault();
+    region.scrollLeft+=e.key==="ArrowRight"?80:-80;
+    toast(e.key==="ArrowRight"?"Scrolled the table right.":"Scrolled the table left.");
+  });
 });
 $("resetBtn").addEventListener("click",()=>{
   chip="ok";amount=249;decision="";diffApplied=false;sort={k:"days",dir:1};q="";kpi="all";$("q").value="";step="access";stuck="";reason="";lang="en";lens="hand";errTries=0;paintErr();

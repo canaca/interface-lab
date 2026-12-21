@@ -249,7 +249,7 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
     <section class="card" aria-label="Account book">
       <h2>Book <i id="bookNote">10 sample accounts</i></h2>
       <div class="filters" id="filters"></div>
-      <div class="scroll" tabindex="0"><table id="tbl" aria-label="Accounts"></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Account list"><table id="tbl" aria-label="Accounts"></table></div>
       <div class="row" style="margin-top:12px">
         <button class="btn sm" id="exportBtn" type="button">Export CSV</button>
         <button class="btn sm" id="copyBtn" type="button">Copy summary</button>
@@ -510,6 +510,16 @@ $("resetBtn").addEventListener("click",()=>{D="live";$("demo").value="live";rese
 $("undoBtn").addEventListener("click",undo);
 $("toastUndo").addEventListener("click",()=>{undo();$("toast").classList.remove("on")});
 $("demo").addEventListener("change",e=>{D=e.target.value;reset();if(D==="empty"){S.accounts=[];S.tasks=[];}render();if(D==="loading")toast("This shows the loading screen. Switch back to Live book to see the data.");if(D==="saveerr")toast("This test makes the next save fail. Your note stays safe.")});
+document.querySelector(".scroll").addEventListener("click",e=>{if(D==="empty"||e.target.closest(".empty")||e.target===e.currentTarget){toast(D==="empty"?"The book is empty. Load the sample book to open an account.":"This account list can scroll. Open a row to see the five signals.");return}if(e.target.closest("tr.acct"))return;toast("This account list can scroll. Open a row to see the five signals.")});
+document.querySelector(".scroll").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"&&e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;
+  if(e.target!==document.querySelector(".scroll"))return;
+  e.preventDefault();
+  const box=document.querySelector(".scroll");
+  if(e.key==="ArrowRight")box.scrollLeft+=80;
+  if(e.key==="ArrowLeft")box.scrollLeft-=80;
+  toast("The account list can scroll. Open a row to see the five signals.");
+});
 const KEY="il-keel";
 const PLAYS=[
   {id:"copperleaf",aid:"a5",title:"Renewal, champion gone",sub:"Copperleaf Spa · Marcus Hale",
