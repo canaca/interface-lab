@@ -111,6 +111,15 @@ textarea{min-height:72px;resize:vertical}
 .cs dd{margin:0;font-size:14.5px;line-height:1.55;max-width:64ch}
 .foot{margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .banner{margin:0 0 14px;padding:10px 12px;border-radius:12px;border:1px dashed var(--edge-2);color:var(--muted);font-size:13px}
+.case{margin:0 0 14px}
+.case h2.caseTitle{margin:10px 0 0;font-family:var(--sans);font-weight:400;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;text-transform:none;color:var(--cream);line-height:1.1}
+.panelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.panelgrid h3{margin:0 0 6px;font-size:14px;font-weight:600}
+.panelgrid p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.desk{margin:0 0 14px}
+.deskrow{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:inherit;min-height:44px}
+.deskrow:hover{border-color:var(--edge-2)}
+.desklist{display:flex;flex-direction:column;gap:8px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .kpi{text-align:left;cursor:pointer;color:inherit;font:inherit;min-height:44px}
 .kpi b{display:block;font-weight:400;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -132,7 +141,7 @@ ul.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;ga
 .task{padding:10px 0;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:860px){
-  .lay,.kpis,.cs{grid-template-columns:1fr}
+  .lay,.kpis,.cs,.panelgrid{grid-template-columns:1fr}
   .cs dl{grid-template-columns:1fr}
   .scroll{max-height:none}
   .wrap{padding-inline:14px}
@@ -173,6 +182,33 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
   </header>
   <main id="book" tabindex="-1">
   <p class="banner" id="banner">A sample onboarding tracker for Fieldnote, a fictional product. Progress means steps done. A nudge is a reminder on this page. Nothing is emailed.</p>
+  <section class="card case" aria-labelledby="caseTitle">
+    <span class="tag">Illustrative · not a measured result</span>
+    <h2 class="caseTitle" id="caseTitle">A new account is stuck, and the checklist does not say who has to move.</h2>
+    <div class="panelgrid">
+      <article>
+        <h3>The problem</h3>
+        <p>Onboarding lives in a document. A success manager cannot see, in one place, which step is blocked, whether the team or the client has to act, or how long the account has been waiting.</p>
+      </article>
+      <article>
+        <h3>The approach</h3>
+        <p>Six fictional Fieldnote accounts. The desk names who acts next. A blocked step keeps its reason. A client-owned step stays with the client until the manager records that the client finished it.</p>
+      </article>
+      <article>
+        <h3>What a person still decides</h3>
+        <p>Whether to start a later step out of order. What the blocker says. Whether a nudge is worth a task. The page does not email anyone, and it does not mark a client step done on its own.</p>
+      </article>
+      <article>
+        <h3>Before and after</h3>
+        <p><b style="color:var(--cream);font-weight:600">Illustrative.</b> Before: a list of names and a percent. After: the stuck step, who acts next, and a reminder that stays on the page. Not a measured time-to-value.</p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:12px">Concept direction. AI-assisted build (Claude, Cursor). Fieldnote, the accounts, and the people are fictional.</p>
+  </section>
+  <section class="card desk" aria-labelledby="deskHead">
+    <h2 id="deskHead">Who acts next <i id="deskNote">sample book</i></h2>
+    <div class="desklist" id="deskList"></div>
+  </section>
   <div class="kpis" id="kpis">
     <button type="button" class="card kpi" data-status="blocked" aria-pressed="false"><b class="m" id="nBlocked">0</b><span class="sub">Blocked</span></button>
     <button type="button" class="card kpi" data-status="not" aria-pressed="false"><b class="m" id="nNot">0</b><span class="sub">Not started</span></button>
@@ -223,8 +259,8 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
       <dt>Tools</dt><dd>AI-assisted build (Claude, Cursor)</dd>
       <dt>Problem</dt><dd>When onboarding lives in a document, it's hard to see which step is stuck, or whether the team or the client needs to act next.</dd>
       <dt>User</dt><dd>A customer success manager running the first weeks of a new account.</dd>
-      <dt>Decisions</dt><dd>Progress is steps marked done, not a score. If you mark a later step done first, the page checks with you, and you can still do it with a note. A stuck step needs a reason. A nudge creates a task. It does not email anyone. Moving the account asks you to confirm first. If a save fails, your note is not lost.</dd>
-      <dt>Outcome</dt><dd>A working prototype of the account list, the checklist, the reminder list, undo, and export, with empty, loading, and save-error screens. Not tested with a real success team. It makes no claim about how fast accounts see value.</dd>
+      <dt>Decisions</dt><dd>Progress is steps marked done, not a score. The desk names who acts next: the success manager, or the client. A client-owned step is not marked done as if the manager did the work. If you mark a later step done first, the page checks with you, and you can still do it with a note. A stuck step needs a reason. A nudge creates a task. It does not email anyone. Moving the account asks you to confirm first. If a save fails, your note is not lost.</dd>
+      <dt>Outcome</dt><dd>A working prototype of the who-acts-next desk, the account list, the checklist, the reminder list, undo, and export, with empty, loading, and save-error screens. Not tested with a real success team. It makes no claim about how fast accounts see value.</dd>
       <dt>Date</dt><dd>October 2026 concept, directed by Cesar Navarro. AI-assisted build (Claude, Cursor). Not a client engagement. Fieldnote is the same fictional company used in Keel. This is a separate prototype.</dd>
       <dt>Label</dt><dd>Concept. Fieldnote, the accounts, and the people are fictional.</dd>
     </dl>
@@ -250,22 +286,22 @@ function steps(owner,preset){
   });
 }
 function seed(){return [
-  {id:"b1",n:"Summit Heating",owner:"Priya Shah",started:"Sep 2",note:"The admin never accepted the invite.",tasks:[],
+  {id:"b1",n:"Summit Heating",owner:"Priya Shah",started:"Sep 2",days:43,note:"The admin never accepted the invite.",tasks:[],
     steps:steps("Priya Shah",[
       {status:"done",note:"Kickoff held Sep 2."},
       {status:"blocked",owner:"Client",blocker:"The admin never accepted the invite."},
       {status:"not"},{status:"not"},{status:"not"}
     ])},
-  {id:"b2",n:"Brightline Plumbing",owner:"Elena Voss",started:"Sep 20",note:"Training is the next step.",tasks:[],
+  {id:"b2",n:"Brightline Plumbing",owner:"Elena Voss",started:"Sep 20",days:25,note:"Training is the next step.",tasks:[],
     steps:steps("Elena Voss",[
       {status:"done",note:"Kickoff held."},
       {status:"done",note:"Access granted."},
       {status:"doing",note:"Training is booked for this week."},
       {status:"not"},{status:"not"}
     ])},
-  {id:"b3",n:"Atlas Movers",owner:"Priya Shah",started:"Oct 8",note:"Kickoff is not on the calendar.",tasks:[],
+  {id:"b3",n:"Atlas Movers",owner:"Priya Shah",started:"Oct 8",days:7,note:"Kickoff is not on the calendar.",tasks:[],
     steps:steps("Priya Shah",[{},{},{},{},{}])},
-  {id:"b4",n:"Keystone Rehab",owner:"Elena Voss",started:"Sep 12",note:"Week-one check-in is the last step.",tasks:[],
+  {id:"b4",n:"Keystone Rehab",owner:"Elena Voss",started:"Sep 12",days:33,note:"Week-one check-in is the last step.",tasks:[],
     steps:steps("Elena Voss",[
       {status:"done",note:"Kickoff held."},
       {status:"done",note:"Access granted."},
@@ -273,11 +309,11 @@ function seed(){return [
       {status:"done",note:"Scheduling is live."},
       {status:"doing",note:"Check-in is due."}
     ])},
-  {id:"b5",n:"Granite Legal",owner:"Priya Shah",started:"Aug 18",note:"All five steps are done.",tasks:[],
+  {id:"b5",n:"Granite Legal",owner:"Priya Shah",started:"Aug 18",days:58,note:"All five steps are done.",tasks:[],
     steps:steps("Priya Shah",[
       {status:"done",note:"Done."},{status:"done",note:"Done."},{status:"done",note:"Done."},{status:"done",note:"Done."},{status:"done",note:"Check-in held."}
     ])},
-  {id:"b6",n:"Copperleaf Spa",owner:"Elena Voss",started:"Sep 28",note:"Nobody named the day-to-day owner.",tasks:[],
+  {id:"b6",n:"Copperleaf Spa",owner:"Elena Voss",started:"Sep 28",days:17,note:"Nobody named the day-to-day owner.",tasks:[],
     steps:steps("Elena Voss",[
       {status:"done",note:"Kickoff held."},
       {status:"blocked",owner:"Client",blocker:"No one has said who the day-to-day owner is."},
@@ -319,6 +355,29 @@ function nextStep(a){
   const s=a.steps[i];
   return s.name+" · "+STEP[s.status]+" · "+s.owner;
 }
+function actor(a){
+  const i=a.steps.findIndex(s=>s.status!=="done");
+  if(i<0)return {who:"Nobody",why:"All five steps are done.",step:null};
+  const s=a.steps[i];
+  if(s.owner==="Client")return {who:"The client",why:(s.blocker||s.name+" waits on the client.")+" "+a.days+" days in this sample.",step:s};
+  return {who:a.owner,why:s.name+" is with "+a.owner+". "+a.days+" days in this sample.",step:s};
+}
+function paintDesk(){
+  const box=$("deskList"),note=$("deskNote");
+  if(!box)return;
+  if(D==="loading"){box.innerHTML=`<p class="note">This is the loading screen. Switch back to Live book to see who acts next.</p>`;note.textContent="loading";return}
+  if(D==="empty"){box.innerHTML=`<p class="note">The book is empty. Load the sample book to see who acts next.</p>`;note.textContent="empty";return}
+  const rows=S.accounts.filter(a=>status(a)!=="complete").slice().sort((a,b)=>{
+    const rank={blocked:0,not:1,track:2,complete:3};
+    return rank[status(a)]-rank[status(b)]||b.days-a.days;
+  });
+  note.textContent=rows.length+" waiting";
+  if(!rows.length){box.innerHTML=`<p class="note">Nobody is waiting. Every sample account has finished the five steps.</p>`;return}
+  box.innerHTML=rows.map(a=>{
+    const act=actor(a);
+    return `<button type="button" class="deskrow" data-desk="${a.id}"><span class="top"><span class="nm">${esc(a.n)}</span><span class="chip ${act.who==="The client"?"warn":""}">${esc(act.who)} acts next</span></span><span class="sub">${esc(act.why)}</span></button>`;
+  }).join("");
+}
 function snap(){S.undo.push(JSON.stringify({accounts:S.accounts,sel:S.sel}));if(S.undo.length>25)S.undo.shift();}
 function undo(){const raw=S.undo.pop();if(!raw)return;const p=JSON.parse(raw);S.accounts=p.accounts;S.sel=p.sel;S.pending=null;render();toast("Undone. The sample book is back one step.");}
 let tt,toastN=0;function toast(m,u){toastN++;$("toast").dataset.n=String(toastN);$("toastMsg").textContent=m;$("toastUndo").hidden=!u;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),3400)}
@@ -349,7 +408,8 @@ function paintList(){
   if(!rows.length){list.innerHTML=`<li><div class="empty"><b>No accounts match</b><p class="sub">Clear a filter or search to see the sample book again.</p></div></li>`;return}
   list.innerHTML=rows.map(a=>{
     const st=status(a),d=doneCount(a),on=S.sel===a.id,pct=Math.round(d/a.steps.length*100);
-    return `<li><button type="button" class="person${on?" on":""}" data-id="${a.id}" aria-pressed="${on}"><span class="top"><span class="nm">${esc(a.n)}</span><span class="chip ${chipClass(st)}">${LABELS[st]}</span></span><span class="note">${esc(a.owner)} · started ${esc(a.started)} · ${d} of ${a.steps.length} steps</span><span class="track" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="sub">${esc(nextStep(a))}</span></button></li>`;
+    const act=actor(a);
+    return `<li><button type="button" class="person${on?" on":""}" data-id="${a.id}" aria-pressed="${on}"><span class="top"><span class="nm">${esc(a.n)}</span><span class="chip ${chipClass(st)}">${LABELS[st]}</span></span><span class="note">${esc(a.owner)} · started ${esc(a.started)} · ${a.days} days · ${d} of ${a.steps.length} steps</span><span class="track" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="sub">${esc(nextStep(a))}</span><span class="note">${esc(act.who)} acts next</span></button></li>`;
   }).join("");
 }
 function earlierOpen(a,i){return a.steps.slice(0,i).find(s=>s.status!=="done")}
@@ -357,8 +417,8 @@ function sheet(a){
   const kind=S.pendingKind,step=a.steps[S.pendingStep],sending=S.pending==="sending",failed=S.pending==="failed";
   const earlier=step?earlierOpen(a,S.pendingStep):null;
   let title="Confirm",help="";
-  if(kind==="done"){title="Mark “"+step.name+"” done";help="This step counts toward progress."}
-  if(kind==="anyway"){title="“"+earlier.name+"” is still open";help="Mark “"+step.name+"” anyway, with a note, or go back and finish the earlier step."}
+  if(kind==="done"){title=step.owner==="Client"?"Record that the client finished “"+step.name+"”":"Mark “"+step.name+"” done";help=step.owner==="Client"?"The client still has to do this step. This only records that they finished it on the sample book.":"This step counts toward progress."}
+  if(kind==="anyway"){title="“"+earlier.name+"” is still open";help=step.owner==="Client"?"The client still has to do “"+step.name+"”. Record it anyway, with a note, or go back and finish the earlier step.":"Mark “"+step.name+"” anyway, with a note, or go back and finish the earlier step."}
   if(kind==="block"){title="Mark “"+step.name+"” blocked";help="The reason shows on the account. Progress does not move."}
   if(kind==="clear"){title="Clear the blocker on “"+step.name+"”";help="The step returns to in progress."}
   if(kind==="nudge"){title="Save a nudge for “"+step.name+"”";help="This creates a task on the page. Nothing is emailed."}
@@ -380,7 +440,7 @@ function stepCard(a,s,i){
   if(s.status!=="done"){
     const bits=[];
     if(s.status==="not")bits.push(`<button class="btn sm" type="button" data-act="start" data-i="${i}">Start</button>`);
-    if(s.status!=="blocked")bits.push(`<button class="btn sm pri" type="button" data-act="done" data-i="${i}">Mark done</button>`);
+    if(s.status!=="blocked")bits.push(`<button class="btn sm pri" type="button" data-act="done" data-i="${i}">${s.owner==="Client"?"Record client finished":"Mark done"}</button>`);
     if(s.status!=="blocked")bits.push(`<button class="btn sm warn" type="button" data-act="block" data-i="${i}">Mark blocked</button>`);
     if(s.status==="blocked")bits.push(`<button class="btn sm pri" type="button" data-act="clear" data-i="${i}">Clear blocker</button>`);
     bits.push(`<button class="btn sm" type="button" data-act="nudge" data-i="${i}">Nudge</button>`);
@@ -407,7 +467,8 @@ function paintDetail(){
   const ownOpts=OWNERS.map(o=>`<option${o===a.owner?" selected":""}>${esc(o)}</option>`).join("");
   const tasks=a.tasks.length?a.tasks.map(t=>`<div class="task"><div><b>${esc(t.title)}</b><p class="note">${esc(t.note)}</p></div>${t.status==="open"?`<button class="btn sm" type="button" data-task="${t.id}">Mark done</button>`:`<span class="chip ok">Done</span>`}</div>`).join(""):`<p class="note">No nudges yet. A nudge stays on this page.</p>`;
   el.innerHTML=`<p id="acctName" tabindex="-1" style="font-size:22px;margin:0">${esc(a.n)}</p>
-    <p class="sub" style="margin:4px 0 8px">${esc(a.owner)} · started ${esc(a.started)}</p>
+    <p class="sub" style="margin:4px 0 8px">${esc(a.owner)} · started ${esc(a.started)} · ${a.days} days in this sample</p>
+    <p class="note">${esc(actor(a).who)} acts next. ${esc(actor(a).why)}</p>
     ${hidden}
     <div class="row"><span class="chip ${chipClass(st)}">${LABELS[st]}</span><span class="chip">${d} of ${a.steps.length} done</span></div>
     <div class="track" style="margin-top:10px" role="img" aria-label="${d} of ${a.steps.length} steps done"><i style="width:${pct}%"></i></div>
@@ -424,7 +485,7 @@ function paintDetail(){
     </div>
     <p class="fielderr" id="ownErr" hidden>Choose a different owner. Nothing was moved.</p>`;
 }
-function render(){paintKpis();paintList();paintDetail();
+function render(){paintKpis();paintDesk();paintList();paintDetail();
   const off=D==="loading"||D==="empty";
   $("exportBtn").disabled=off;$("copyBtn").disabled=off;$("undoBtn").disabled=off||!S.undo.length;
   $("book").setAttribute("aria-busy",D==="loading"?"true":"false");
@@ -487,6 +548,13 @@ $("clearF").addEventListener("click",()=>{S.q="";S.owner="all";S.status="all";S.
 $("list").addEventListener("click",e=>{
   const load=e.target.closest("#loadBtn");if(load){D="live";$("demo").value="live";reset();render();toast("Sample book loaded.");return}
   const b=e.target.closest("[data-id]");if(b)select(b.dataset.id);
+});
+$("deskList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-desk]");
+  if(!b)return;
+  if(D==="loading"||D==="empty"){toast(D==="loading"?"This is the loading screen. Switch back to Live book to open an account.":"The book is empty. Load the sample book to open an account.");return}
+  select(b.dataset.desk);
+  toast(acct(b.dataset.desk).n+" is open. "+actor(acct(b.dataset.desk)).who+" acts next.");
 });
 $("detail").addEventListener("click",e=>{
   if(e.target.closest("#cancelBtn")){S.pending=null;S.draft="";paintDetail();toast("Canceled. Nothing was logged.");return}
