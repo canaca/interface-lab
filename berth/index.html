@@ -3,159 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Berth · Which new account is stuck</title>
-<meta name="description" content="October 2026 concept: an onboarding tracker for a customer-success manager. Steps, blockers, and a nudge that stays a task.">
-<meta name="theme-color" content="#0F0C0A">
+<title>Berth · Whose turn is it?</title>
+<meta name="description" content="October 2026 concept: a sample onboarding book. Pick a client, see whose turn it is, and mark steps done. Nothing is emailed.">
+<meta name="theme-color" content="#07090d">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Cesar Navarro · Interface Lab">
-<meta property="og:title" content="Berth · Which new account is stuck">
-<meta property="og:description" content="October 2026 concept: an onboarding tracker for a customer-success manager. Steps, blockers, and a nudge that stays a task.">
+<meta property="og:site_name" content="Interface Lab">
+<meta property="og:title" content="Berth · Whose turn is it?">
+<meta property="og:description" content="October 2026 concept. Fictional accounts. Pick a client, see whose turn it is, and mark steps done.">
 <meta property="og:url" content="https://canaca.github.io/interface-lab/berth/">
 <meta property="og:image" content="https://canaca.github.io/interface-lab/img/berth.jpg">
-<meta property="og:image:alt" content="Berth: a sample onboarding book with a blocked step and the reason written out">
+<meta property="og:image:alt" content="Berth: a sample onboarding book with a stuck step and whose turn it is">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Berth · Which new account is stuck">
-<meta name="twitter:description" content="October 2026 concept. Fictional accounts. A working onboarding tracker. A nudge is a task, not an email.">
+<meta name="twitter:title" content="Berth · Whose turn is it?">
+<meta name="twitter:description" content="October 2026 concept. Fictional accounts. A working onboarding book. A reminder stays on the page.">
 <meta name="twitter:image" content="https://canaca.github.io/interface-lab/img/berth.jpg">
-<meta name="twitter:image:alt" content="Berth: a sample onboarding book with a blocked step and the reason written out">
-<style>[hidden]{display:none!important}body{margin:0;background:#0F0C0A}</style>
+<meta name="twitter:image:alt" content="Berth: a sample onboarding book with a stuck step and whose turn it is">
+<style>[hidden]{display:none!important}body{margin:0;background:#07090d}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2" crossorigin>
-<style>
-/* Brand fonts. optional so a late file does not reflow the book. The fallback is sized to the same width. */
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:300 600;font-display:optional;src:url("https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:300 600;font-display:optional;src:url("https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CjCQ.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Hanken Fallback";src:local("Arial");size-adjust:98.97%;ascent-override:92%;descent-override:24%;line-gap-override:0%}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:optional;src:url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Mono Fallback";src:local("Menlo"),local("Consolas");size-adjust:100%;ascent-override:75%;descent-override:25%;line-gap-override:0%}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=optional">
 <style>
 :root{
-  --bg:#120E0B; --bg-2:#1A1410; --glass:rgba(44,33,25,.5); --glass-hi:rgba(255,226,196,.06);
-  --edge:rgba(255,222,190,.14); --edge-2:rgba(255,222,190,.26);
-  --cream:#F4E7D7; --muted:#B9A08A; --dim:#A38B78;
-  --bronze:#C08A57; --orange:#E9A46E; --red:#E2725B; --accent:#6FE3D0;
-  --sans:"Hanken Grotesk","Hanken Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono","Mono Fallback",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --dark:#07090d; --dark-2:#10141b;
+  --mint:#3ee0a6; --mint-2:#9af6c8; --mint-ink:#0B7A55; --on-mint:#062117;
+  --text:#F2F5F8; --muted:#C3CCD6; --soft:#D5DEE8;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --mint-line:rgba(62,224,166,.42);
+  --warn:#F6C177; --bad:#FFB4A8;
+  --sans:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Iowan Old Style",Palatino,"Times New Roman",serif;
+  --r:22px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{min-height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#231A14 0%,var(--bg) 60%) fixed,var(--bg);color:var(--cream);font-family:var(--sans);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+html,body{min-height:100%;overflow-x:clip}
+body{margin:0;background:radial-gradient(700px 380px at 50% 0%,rgba(62,224,166,.18),transparent 65%),#07090d;color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.skip{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:none}
-.m{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.wrap{max-width:1560px;margin:0 auto;padding-inline:20px;padding-block:18px 40px}
-.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.skip{position:absolute;left:12px;top:12px;transform:translateY(-160%);background:var(--mint);color:var(--on-mint);font-weight:700;padding:10px 14px;border-radius:12px;z-index:90;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.skip:focus,.skip:focus-visible{transform:none}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 20px 48px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .brand{display:flex;align-items:baseline;gap:10px}
-h1.brand{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
-.brand b{font-weight:600;font-size:18px;letter-spacing:-.01em}
+h1.brand{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+.brand b{font-weight:650;font-size:1.2rem;letter-spacing:-.02em}
 .brand span{color:var(--muted)}
-a.home{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-a.home:hover{color:var(--cream)}
-.crumbs{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em}
+a.home{color:var(--mint-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+.crumbs{font-size:.9rem;color:var(--soft)}
 .sp{flex:1}
-.tbtn{background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:7px 13px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.tbtn select{background:transparent;border:0;color:var(--cream);font-family:var(--mono);font-size:12px;cursor:pointer;min-height:44px;min-width:44px;padding:8px 4px}
-.tbtn select option{background:#241B15}
-.tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px dashed var(--edge-2);color:var(--muted)}
-.card{position:relative;border-radius:18px;padding:18px 20px;background:linear-gradient(160deg,var(--glass-hi),transparent 45%),var(--glass);border:1px solid var(--edge);box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,236,214,.08);min-width:0}
-.card h2{margin:0 0 12px;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
-.card h2 i{font-style:normal;color:var(--dim)}
-.btn{border:1px solid var(--edge-2);background:rgba(255,222,190,.06);border-radius:11px;padding:9px 14px;font-size:13.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px}
-.btn.pri{min-height:44px;background:var(--cream);color:#1B140F;border-color:var(--cream)}
-.btn.warn{background:var(--orange);color:#1B140F;border-color:var(--orange)}
-.btn:hover{border-color:var(--cream)}
+.tbtn{background:var(--dark-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--text);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.tbtn select{background:transparent;border:0;color:var(--text);cursor:pointer;min-height:44px;min-width:44px;padding:8px 4px}
+.tbtn select option{background:#10141b;color:#F2F5F8}
+.tag{display:inline-flex;align-items:center;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--mint-line);color:var(--mint-2);font-weight:650}
+.card{position:relative;border-radius:var(--r);padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),var(--dark-2);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(0,0,0,.7);min-width:0}
+.card h2{margin:0 0 12px;font-family:var(--sans);font-weight:650;font-size:1.15rem;letter-spacing:-.01em;color:var(--text);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h2 i{font-style:normal;color:var(--soft);font-weight:500}
+.btn{border:1px solid var(--line-2);background:rgba(255,255,255,.04);border-radius:999px;padding:10px 16px;font-size:.98rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:44px;color:var(--text)}
+.btn.pri{background:var(--mint);color:var(--on-mint);border-color:var(--mint)}
+.btn.warn{background:transparent;color:var(--warn);border-color:rgba(246,193,119,.45)}
+.btn:hover{border-color:var(--mint-line)}
+.btn.pri:hover{background:#34d69c}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.ghost{background:none;border-color:transparent;color:var(--muted)}
-.btn.ghost:hover{color:var(--cream)}
-.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}
+.btn.ghost:hover{color:var(--text)}
+.btn.sm{padding:8px 14px;font-size:.95rem;border-radius:999px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--edge-2);color:var(--muted);overflow-wrap:anywhere}
-.chip.warn{color:var(--orange);border-color:rgba(233,164,110,.45)}
-.chip.ok{color:var(--accent);border-color:rgba(111,227,208,.45)}
-.chip.bad{color:var(--red);border-color:rgba(226,114,91,.5)}
-.sub{color:var(--muted);font-size:13px;line-height:1.5}
-.note{font-size:12.5px;color:var(--dim);line-height:1.45;margin:0}
-.sec{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px;display:flex;justify-content:space-between;gap:8px}
-.err{padding:12px 14px;border-radius:12px;border:1px dashed rgba(226,114,91,.55);color:var(--muted);font-size:13px}
-.err b{color:var(--cream);font-weight:500}
-.fielderr{color:var(--red);font-size:12.5px;margin:4px 0 0}
-.sheet{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;background:rgba(18,13,10,.55);border:1px solid var(--edge-2)}
-.sheet .q{font-size:16px;font-weight:500}
-label.lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-textarea,.inp,select.inp{width:100%;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--edge);padding:10px;color:var(--cream);font-size:14px;min-height:44px}
+.chip{font-size:.78rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--soft);overflow-wrap:anywhere;font-weight:650}
+.chip.warn{color:var(--warn);border-color:rgba(246,193,119,.45)}
+.chip.ok{color:var(--mint-2);border-color:var(--mint-line)}
+.chip.bad{color:var(--bad);border-color:rgba(255,180,168,.5)}
+.sub{color:var(--muted);font-size:.98rem;line-height:1.5}
+.note{font-size:.92rem;color:var(--soft);line-height:1.45;margin:0}
+.sec{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-2);margin:16px 0 8px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.err{padding:12px 14px;border-radius:14px;border:1px dashed rgba(255,180,168,.55);color:var(--muted);font-size:.95rem}
+.err b{color:var(--text);font-weight:650}
+.fielderr{color:var(--bad);font-size:.92rem;margin:4px 0 0}
+.sheet{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:rgba(7,9,13,.55);border:1px solid var(--line-2)}
+.sheet .q{font-size:1.15rem;font-weight:650}
+label.lbl{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;font-weight:650}
+textarea,.inp,select.inp{width:100%;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--line-2);padding:10px;color:var(--text);font-size:1rem;min-height:44px}
 textarea{min-height:72px;resize:vertical}
 ::placeholder{color:var(--muted);opacity:1}
-.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(27,20,15,.25);border-top-color:#1B140F;animation:sp .8s linear infinite;display:inline-block}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(6,33,23,.25);border-top-color:var(--on-mint);animation:sp .8s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-.sk{border-radius:8px;background:linear-gradient(90deg,rgba(255,222,190,.05) 20%,rgba(255,222,190,.12) 50%,rgba(255,222,190,.05) 80%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+.sk{border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,.04) 20%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.04) 80%);background-size:200% 100%;animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
 .empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:8px 0}
-.empty b{font-size:18px;font-weight:500}
-.toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-8px);opacity:0;background:rgba(36,27,21,.94);border:1px solid var(--edge-2);padding:10px 12px 10px 16px;border-radius:12px;font-size:13px;transition:.25s;z-index:20;display:flex;gap:12px;align-items:center;max-width:min(520px,calc(100% - 32px));pointer-events:none}
+.empty b{font-size:1.15rem;font-weight:650}
+.toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-8px);opacity:0;background:#10141b;border:1px solid var(--line-2);padding:10px 12px 10px 16px;border-radius:14px;font-size:.95rem;transition:.25s;z-index:20;display:flex;gap:12px;align-items:center;max-width:min(520px,calc(100% - 32px));pointer-events:none;color:var(--text)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.toast button{border:0;background:rgba(255,222,190,.12);border-radius:7px;padding:8px 12px;font-weight:600;cursor:pointer;color:var(--cream);min-height:44px;pointer-events:auto}
-.cs{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;border-top:1px solid var(--edge);padding-top:36px}
-.cs h2{margin:10px 0 0;font-family:var(--sans);font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;line-height:1.08;text-wrap:balance;text-transform:none;color:var(--cream)}
-.cs .lede{color:var(--muted);font-size:15px;margin-top:12px;max-width:52ch}
+.toast button{border:0;background:rgba(62,224,166,.16);border-radius:999px;padding:8px 12px;font-weight:650;cursor:pointer;color:var(--mint-2);min-height:44px;pointer-events:auto}
+.cs{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;border-top:1px solid var(--line);padding-top:32px}
+.cs h2{margin:10px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.02em;line-height:1.1;text-wrap:balance;color:var(--text)}
+.cs .lede{color:var(--muted);font-size:1.02rem;margin-top:12px;max-width:52ch}
 .cs dl{display:grid;grid-template-columns:120px 1fr;gap:14px 20px;margin:0}
-.cs dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:3px}
-.cs dd{margin:0;font-size:14.5px;line-height:1.55;max-width:64ch}
-.foot{margin-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.banner{margin:0 0 14px;padding:10px 12px;border-radius:12px;border:1px dashed var(--edge-2);color:var(--muted);font-size:13px}
-.case{margin:0 0 14px}
-.case h2.caseTitle{margin:10px 0 0;font-family:var(--sans);font-weight:400;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;text-transform:none;color:var(--cream);line-height:1.1}
+.cs dt{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-2);padding-top:3px;font-weight:700}
+.cs dd{margin:0;font-size:1rem;line-height:1.55;max-width:64ch;color:var(--soft)}
+.foot{margin-top:28px;font-size:.9rem;color:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.banner{margin:0 0 16px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);color:var(--muted);font-size:.98rem;background:rgba(16,20,27,.7)}
+.intro{margin:0 0 18px}
+.intro h2{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em}
+.intro p{margin:0;color:var(--muted);max-width:62ch}
+.howuse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.howuse div{background:var(--dark-2);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.howuse b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--mint);font-weight:400;margin-bottom:4px}
+.howuse span{color:var(--soft);font-size:.98rem}
+.case{margin:0 0 16px}
+.case h2.caseTitle{margin:10px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;color:var(--text);line-height:1.15}
 .panelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-.panelgrid h3{margin:0 0 6px;font-size:14px;font-weight:600}
-.panelgrid p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
-.desk{margin:0 0 14px}
-.deskrow{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:inherit;min-height:44px}
-.deskrow:hover{border-color:var(--edge-2)}
-.desklist{display:flex;flex-direction:column;gap:8px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.panelgrid h3{margin:0 0 6px;font-size:1rem;font-weight:650}
+.panelgrid p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.5}
+.desk{margin:0 0 16px}
+.deskrow{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:inherit;min-height:44px}
+.deskrow:hover,.deskrow:focus-visible{border-color:var(--mint-line)}
+.desklist{display:flex;flex-direction:column;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .kpi{text-align:left;cursor:pointer;color:inherit;font:inherit;min-height:44px}
-.kpi b{display:block;font-weight:400;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kpi.on{border-color:var(--accent)}
-.lay{display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:14px;align-items:start}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.filters input,.filters select{background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:10px;padding:8px 10px;min-width:0;min-height:44px}
-.filters input{flex:1;min-width:160px}
+.kpi b{display:block;font-weight:650;font-size:1.8rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi.on{border-color:var(--mint);background:linear-gradient(135deg,rgba(62,224,166,.16),rgba(31,191,143,.08)),var(--dark-2)}
+.lay{display:grid;grid-template-columns:minmax(0,.9fr) minmax(300px,1.1fr);gap:14px;align-items:start}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters input,.filters select{background:rgba(0,0,0,.28);border:1px solid var(--line-2);border-radius:12px;padding:8px 10px;min-width:0;min-height:44px;color:var(--text)}
+.filters input{flex:1;min-width:140px}
+.filters select option{background:#10141b}
 .scroll{overflow:auto;max-height:720px}
-ul.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.person{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;border:1px solid transparent;background:transparent;color:inherit;min-height:44px}
-.person.on{border-color:var(--accent);background:rgba(111,227,208,.06)}
-.person:hover{background:rgba(255,222,190,.05)}
-.person .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.nm{font-weight:550;overflow-wrap:anywhere}
-.track{height:6px;border-radius:99px;background:rgba(255,222,190,.1);overflow:hidden}
-.track i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.step{padding:12px 0;border-top:1px solid var(--edge)}
-.task{padding:10px 0;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+ul.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.person{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:transparent;color:inherit;min-height:44px}
+.person.on{border-color:var(--mint);background:rgba(62,224,166,.08)}
+.person:hover{background:rgba(255,255,255,.04)}
+.person .top,.deskrow .top,.step .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.nm{font-weight:650;overflow-wrap:anywhere}
+.track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.track i{display:block;height:100%;background:var(--mint);border-radius:99px}
+.step{padding:14px 0;border-top:1px solid var(--line)}
+.task{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.turn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(62,224,166,.12);border:1px solid var(--mint-line);color:var(--mint-2);font-weight:700}
+.turn.client{background:rgba(246,193,119,.12);border-color:rgba(246,193,119,.4);color:var(--warn)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:860px){
-  .lay,.kpis,.cs,.panelgrid{grid-template-columns:1fr}
+  .lay,.kpis,.cs,.panelgrid,.howuse{grid-template-columns:1fr}
   .cs dl{grid-template-columns:1fr}
   .scroll{max-height:none}
   .wrap{padding-inline:14px}
 }
-
-/* 44px targets */
 button,.btn,.btn.sm,.tbtn,select,input[type="search"],input[type="text"],input[type="email"],input[type="number"],textarea{min-height:44px}
 .btn.sm,button,.tbtn{min-width:44px}
-nav a,a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
-label.lbl,label.lab,label.m,.fl>label,label[for="planIn"]{min-height:44px;display:flex;align-items:center}
-label:not(.vh){min-height:44px;min-width:44px;display:inline-flex;align-items:center;box-sizing:border-box}
-.sortb{min-width:48px;min-height:44px}
-input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
-
+a.skip,.skip,a.home,.home{min-height:44px;min-width:44px}
+label.lbl{min-height:44px;display:flex;align-items:center}
+label:not(.vh){min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -181,39 +180,48 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
     <span class="tag">Concept · Oct 2026</span>
   </header>
   <main id="book" tabindex="-1">
-  <p class="banner" id="banner">A sample onboarding tracker for Fieldnote, a fictional product. Progress means steps done. A nudge is a reminder on this page. Nothing is emailed.</p>
+  <section class="intro" aria-labelledby="howHead">
+    <h2 id="howHead">See whose turn it is, then mark the step.</h2>
+    <p>This is a sample onboarding book for Fieldnote, a made-up product. Pick a client, see whose turn is next, and mark steps done. Nothing is emailed.</p>
+    <div class="howuse">
+      <div><b>1</b><span>Pick a client from the list.</span></div>
+      <div><b>2</b><span>See whose turn it is: the client, or you.</span></div>
+      <div><b>3</b><span>Mark the step done, or record that the client finished.</span></div>
+    </div>
+  </section>
+  <p class="banner" id="banner">Progress means steps done. A reminder stays on this page. The six accounts, the people, and Fieldnote are fictional.</p>
   <section class="card case" aria-labelledby="caseTitle">
     <span class="tag">Illustrative · not a measured result</span>
     <h2 class="caseTitle" id="caseTitle">A new account is stuck, and the checklist does not say who has to move.</h2>
     <div class="panelgrid">
       <article>
         <h3>The problem</h3>
-        <p>Onboarding lives in a document. A success manager cannot see, in one place, which step is blocked, whether the team or the client has to act, or how long the account has been waiting.</p>
+        <p>Onboarding lives in a document. A success manager cannot see, in one place, which step is stuck, whether the team or the client has to act, or how long the account has been waiting.</p>
       </article>
       <article>
         <h3>The approach</h3>
-        <p>Six fictional Fieldnote accounts. The desk names who acts next. A blocked step keeps its reason. A client-owned step stays with the client until the manager records that the client finished it.</p>
+        <p>Six fictional Fieldnote accounts. The desk names whose turn it is. A stuck step keeps its reason. A client-owned step stays with the client until the manager records that the client finished it.</p>
       </article>
       <article>
         <h3>What a person still decides</h3>
-        <p>Whether to start a later step out of order. What the blocker says. Whether a nudge is worth a task. The page does not email anyone, and it does not mark a client step done on its own.</p>
+        <p>Whether to start a later step out of order. What the stuck reason says. Whether a reminder is worth a task. The page does not email anyone, and it does not mark a client step done on its own.</p>
       </article>
       <article>
         <h3>Before and after</h3>
-        <p><b style="color:var(--cream);font-weight:600">Illustrative.</b> Before: a list of names and a percent. After: the stuck step, who acts next, and a reminder that stays on the page. Not a measured time-to-value.</p>
+        <p><b style="color:var(--text);font-weight:650">Illustrative.</b> Before: a list of names and a percent. After: the stuck step, whose turn it is, and a reminder that stays on the page. Not a measured time-to-value.</p>
       </article>
     </div>
     <p class="note" style="margin-top:12px">Concept direction. AI-assisted build (Claude, Cursor). Fieldnote, the accounts, and the people are fictional.</p>
   </section>
   <section class="card desk" aria-labelledby="deskHead">
-    <h2 id="deskHead">Who acts next <i id="deskNote">sample book</i></h2>
+    <h2 id="deskHead">Whose turn is it? <i id="deskNote">sample book</i></h2>
     <div class="desklist" id="deskList"></div>
   </section>
   <div class="kpis" id="kpis">
-    <button type="button" class="card kpi" data-status="blocked" aria-pressed="false"><b class="m" id="nBlocked">0</b><span class="sub">Blocked</span></button>
+    <button type="button" class="card kpi" data-status="blocked" aria-pressed="false"><b class="m" id="nBlocked">0</b><span class="sub">Stuck</span></button>
     <button type="button" class="card kpi" data-status="not" aria-pressed="false"><b class="m" id="nNot">0</b><span class="sub">Not started</span></button>
-    <button type="button" class="card kpi" data-status="track" aria-pressed="false"><b class="m" id="nTrack">0</b><span class="sub">On track</span></button>
-    <button type="button" class="card kpi" data-status="complete" aria-pressed="false"><b class="m" id="nDone">0</b><span class="sub">Complete</span></button>
+    <button type="button" class="card kpi" data-status="track" aria-pressed="false"><b class="m" id="nTrack">0</b><span class="sub">Moving along</span></button>
+    <button type="button" class="card kpi" data-status="complete" aria-pressed="false"><b class="m" id="nDone">0</b><span class="sub">Finished</span></button>
   </div>
   <div class="lay">
     <section class="card" aria-labelledby="listHead">
@@ -227,10 +235,10 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
         </select>
         <select id="fStatus" aria-label="Status">
           <option value="all">All statuses</option>
-          <option value="blocked">Blocked</option>
+          <option value="blocked">Stuck</option>
           <option value="not">Not started</option>
-          <option value="track">On track</option>
-          <option value="complete">Complete</option>
+          <option value="track">Moving along</option>
+          <option value="complete">Finished</option>
         </select>
         <select id="fSort" aria-label="Sort">
           <option value="status">Sort by status</option>
@@ -251,16 +259,16 @@ input[type="checkbox"],input[type="radio"]{width:44px;height:44px;flex:none}
   <section class="cs">
     <div>
       <span class="tag">Case study</span>
-      <h2>A new account should show the stuck step, and who needs to act next.</h2>
-      <p class="lede">The customer success manager sees five steps, a plain reason for what's stuck, and a reminder that stays on the page.</p>
+      <h2>A new account should show the stuck step, and whose turn it is.</h2>
+      <p class="lede">The customer success manager sees five steps, a plain reason for what is stuck, and a reminder that stays on the page.</p>
     </div>
     <dl>
       <dt>Role</dt><dd>Concept direction</dd>
       <dt>Tools</dt><dd>AI-assisted build (Claude, Cursor)</dd>
       <dt>Problem</dt><dd>When onboarding lives in a document, it's hard to see which step is stuck, or whether the team or the client needs to act next.</dd>
       <dt>User</dt><dd>A customer success manager running the first weeks of a new account.</dd>
-      <dt>Decisions</dt><dd>Progress is steps marked done, not a score. The desk names who acts next: the success manager, or the client. A client-owned step is not marked done as if the manager did the work. If you mark a later step done first, the page checks with you, and you can still do it with a note. A stuck step needs a reason. A nudge creates a task. It does not email anyone. Moving the account asks you to confirm first. If a save fails, your note is not lost.</dd>
-      <dt>Outcome</dt><dd>A working prototype of the who-acts-next desk, the account list, the checklist, the reminder list, undo, and export, with empty, loading, and save-error screens. Not tested with a real success team. It makes no claim about how fast accounts see value.</dd>
+      <dt>Decisions</dt><dd>Progress is steps marked done, not a score. The desk names whose turn it is: the success manager, or the client. A client-owned step is not marked done as if the manager did the work. If you mark a later step done first, the page checks with you, and you can still do it with a note. A stuck step needs a reason. A reminder creates a task. It does not email anyone. Moving the account asks you to confirm first. If a save fails, your note is not lost.</dd>
+      <dt>Outcome</dt><dd>A working prototype of the whose-turn desk, the account list, the checklist, the reminder list, undo, and export, with empty, loading, and save-error screens. Not tested with a real success team. It makes no claim about how fast accounts see value.</dd>
       <dt>Date</dt><dd>October 2026 concept, directed by Cesar Navarro. AI-assisted build (Claude, Cursor). Not a client engagement. Fieldnote is the same fictional company used in Keel. This is a separate prototype.</dd>
       <dt>Label</dt><dd>Concept. Fieldnote, the accounts, and the people are fictional.</dd>
     </dl>
@@ -276,8 +284,8 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,40):ms));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const OWNERS=["Priya Shah","Elena Voss"];
-const LABELS={blocked:"Blocked",not:"Not started",track:"On track",complete:"Complete"};
-const STEP={not:"Not started",doing:"In progress",blocked:"Blocked",done:"Done"};
+const LABELS={blocked:"Stuck",not:"Not started",track:"Moving along",complete:"Finished"};
+const STEP={not:"Not started",doing:"In progress",blocked:"Stuck",done:"Done"};
 function steps(owner,preset){
   const names=["Kickoff scheduled","Access granted","Training session","First workflow live","Week-one check-in"];
   return names.map((name,i)=>{
@@ -353,20 +361,20 @@ function nextStep(a){
   const i=a.steps.findIndex(s=>s.status!=="done");
   if(i<0)return "All steps done";
   const s=a.steps[i];
-  return s.name+" · "+STEP[s.status]+" · "+s.owner;
+  return s.name+" · "+STEP[s.status]+" · "+(s.owner==="Client"?"Client":s.owner);
 }
 function actor(a){
   const i=a.steps.findIndex(s=>s.status!=="done");
-  if(i<0)return {who:"Nobody",why:"All five steps are done.",step:null};
+  if(i<0)return {who:"Nobody",turn:"Nobody waiting",why:"All five steps are done.",step:null,client:false};
   const s=a.steps[i];
-  if(s.owner==="Client")return {who:"The client",why:(s.blocker||s.name+" waits on the client.")+" "+a.days+" days in this sample.",step:s};
-  return {who:a.owner,why:s.name+" is with "+a.owner+". "+a.days+" days in this sample.",step:s};
+  if(s.owner==="Client")return {who:"The client",turn:"Client's turn",why:(s.blocker||s.name+" waits on the client.")+" "+a.days+" days in this sample.",step:s,client:true};
+  return {who:a.owner,turn:"Your turn",why:s.name+" is with "+a.owner+". "+a.days+" days in this sample.",step:s,client:false};
 }
 function paintDesk(){
   const box=$("deskList"),note=$("deskNote");
   if(!box)return;
-  if(D==="loading"){box.innerHTML=`<p class="note">This is the loading screen. Switch back to Live book to see who acts next.</p>`;note.textContent="loading";return}
-  if(D==="empty"){box.innerHTML=`<p class="note">The book is empty. Load the sample book to see who acts next.</p>`;note.textContent="empty";return}
+  if(D==="loading"){box.innerHTML=`<p class="note">This is the loading screen. Switch back to Live book to see whose turn it is.</p>`;note.textContent="loading";return}
+  if(D==="empty"){box.innerHTML=`<p class="note">The book is empty. Load the sample book to see whose turn it is.</p>`;note.textContent="empty";return}
   const rows=S.accounts.filter(a=>status(a)!=="complete").slice().sort((a,b)=>{
     const rank={blocked:0,not:1,track:2,complete:3};
     return rank[status(a)]-rank[status(b)]||b.days-a.days;
@@ -375,7 +383,7 @@ function paintDesk(){
   if(!rows.length){box.innerHTML=`<p class="note">Nobody is waiting. Every sample account has finished the five steps.</p>`;return}
   box.innerHTML=rows.map(a=>{
     const act=actor(a);
-    return `<button type="button" class="deskrow" data-desk="${a.id}"><span class="top"><span class="nm">${esc(a.n)}</span><span class="chip ${act.who==="The client"?"warn":""}">${esc(act.who)} acts next</span></span><span class="sub">${esc(act.why)}</span></button>`;
+    return `<button type="button" class="deskrow" data-desk="${a.id}"><span class="top"><span class="nm">${esc(a.n)}</span><span class="turn${act.client?" client":""}">${esc(act.turn)}</span></span><span class="sub">${esc(act.why)}</span><span class="note">${esc(act.who==="The client"?"The client acts next":act.who+" acts next")}</span></button>`;
   }).join("");
 }
 function snap(){S.undo.push(JSON.stringify({accounts:S.accounts,sel:S.sel}));if(S.undo.length>25)S.undo.shift();}
@@ -409,7 +417,7 @@ function paintList(){
   list.innerHTML=rows.map(a=>{
     const st=status(a),d=doneCount(a),on=S.sel===a.id,pct=Math.round(d/a.steps.length*100);
     const act=actor(a);
-    return `<li><button type="button" class="person${on?" on":""}" data-id="${a.id}" aria-pressed="${on}"><span class="top"><span class="nm">${esc(a.n)}</span><span class="chip ${chipClass(st)}">${LABELS[st]}</span></span><span class="note">${esc(a.owner)} · started ${esc(a.started)} · ${a.days} days · ${d} of ${a.steps.length} steps</span><span class="track" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="sub">${esc(nextStep(a))}</span><span class="note">${esc(act.who)} acts next</span></button></li>`;
+    return `<li><button type="button" class="person${on?" on":""}" data-id="${a.id}" aria-pressed="${on}"><span class="top"><span class="nm">${esc(a.n)}</span><span class="chip ${chipClass(st)}">${LABELS[st]}</span></span><span class="note">${esc(a.owner)} · started ${esc(a.started)} · ${a.days} days · ${d} of ${a.steps.length} steps</span><span class="track" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="sub">${esc(nextStep(a))}</span><span class="note">${esc(act.turn)}</span></button></li>`;
   }).join("");
 }
 function earlierOpen(a,i){return a.steps.slice(0,i).find(s=>s.status!=="done")}
@@ -419,18 +427,19 @@ function sheet(a){
   let title="Confirm",help="";
   if(kind==="done"){title=step.owner==="Client"?"Record that the client finished “"+step.name+"”":"Mark “"+step.name+"” done";help=step.owner==="Client"?"The client still has to do this step. This only records that they finished it on the sample book.":"This step counts toward progress."}
   if(kind==="anyway"){title="“"+earlier.name+"” is still open";help=step.owner==="Client"?"The client still has to do “"+step.name+"”. Record it anyway, with a note, or go back and finish the earlier step.":"Mark “"+step.name+"” anyway, with a note, or go back and finish the earlier step."}
-  if(kind==="block"){title="Mark “"+step.name+"” blocked";help="The reason shows on the account. Progress does not move."}
-  if(kind==="clear"){title="Clear the blocker on “"+step.name+"”";help="The step returns to in progress."}
-  if(kind==="nudge"){title="Save a nudge for “"+step.name+"”";help="This creates a task on the page. Nothing is emailed."}
+  if(kind==="block"){title="Mark “"+step.name+"” stuck";help="The reason shows on the account. Progress does not move."}
+  if(kind==="clear"){title="Clear the stuck reason on “"+step.name+"”";help="The step returns to in progress."}
+  if(kind==="nudge"){title="Save a reminder for “"+step.name+"”";help="This creates a task on the page. Nothing is emailed."}
   if(kind==="move"){title="Move "+a.n+" to "+S.nextOwner+"?";help="Steps "+a.owner+" owns move with the account. Steps the client owns stay with the client."}
   const needs=kind!=="move"&&kind!=="clear";
   const optional=kind==="clear";
+  const goLabel=failed?"Try again":kind==="move"?"Confirm move":kind==="nudge"?"Save reminder":kind==="anyway"?(step.owner==="Client"?"Record anyway":"Mark anyway"):kind==="done"&&step.owner==="Client"?"Record client finished":"Confirm";
   return `<div class="sheet" role="group" aria-labelledby="sheetQ"><div class="q" id="sheetQ">${esc(title)}</div>
     <p class="sub" style="margin:0">${esc(help)}</p>
     ${needs?`<label class="lbl" for="note">Note (required)</label><textarea id="note" aria-describedby="noteErr" ${sending?"disabled":""}>${esc(S.draft)}</textarea><p class="fielderr" id="noteErr" hidden>Add a short note, at least 3 characters. Nothing was logged.</p>`:""}
     ${optional?`<label class="lbl" for="note">Note (optional)</label><textarea id="note" ${sending?"disabled":""}>${esc(S.draft)}</textarea>`:""}
     ${failed?`<div class="err"><b>Nothing was logged.</b> The sample save failed. Your note is still here.</div>`:""}
-    <div class="row">${sending?`<button class="btn pri" disabled type="button"><span class="spin"></span>Saving…</button>`:`${kind==="anyway"?`<button class="btn pri" type="button" id="goBtn">Mark anyway</button>`:`<button class="btn pri" type="button" id="goBtn">${failed?"Try again":kind==="move"?"Confirm move":kind==="nudge"?"Save nudge":"Confirm"}</button>`}<button class="btn ghost" type="button" id="cancelBtn">Cancel</button>`}</div>
+    <div class="row">${sending?`<button class="btn pri" disabled type="button"><span class="spin"></span>Saving…</button>`:`<button class="btn pri" type="button" id="goBtn">${goLabel}</button><button class="btn ghost" type="button" id="cancelBtn">Cancel</button>`}</div>
     <p class="note" id="sendNote">Sample only. Nothing is emailed.</p></div>`;
 }
 function stepCard(a,s,i){
@@ -441,15 +450,15 @@ function stepCard(a,s,i){
     const bits=[];
     if(s.status==="not")bits.push(`<button class="btn sm" type="button" data-act="start" data-i="${i}">Start</button>`);
     if(s.status!=="blocked")bits.push(`<button class="btn sm pri" type="button" data-act="done" data-i="${i}">${s.owner==="Client"?"Record client finished":"Mark done"}</button>`);
-    if(s.status!=="blocked")bits.push(`<button class="btn sm warn" type="button" data-act="block" data-i="${i}">Mark blocked</button>`);
-    if(s.status==="blocked")bits.push(`<button class="btn sm pri" type="button" data-act="clear" data-i="${i}">Clear blocker</button>`);
-    bits.push(`<button class="btn sm" type="button" data-act="nudge" data-i="${i}">Nudge</button>`);
+    if(s.status!=="blocked")bits.push(`<button class="btn sm warn" type="button" data-act="block" data-i="${i}">Mark stuck</button>`);
+    if(s.status==="blocked")bits.push(`<button class="btn sm pri" type="button" data-act="clear" data-i="${i}">Clear stuck reason</button>`);
+    bits.push(`<button class="btn sm" type="button" data-act="nudge" data-i="${i}">Leave a reminder</button>`);
     bits.push(`<button class="btn sm" type="button" data-act="own" data-i="${i}">${s.owner==="Client"?"Assign to "+esc(a.owner.split(" ")[0]):"Waiting on the client"}</button>`);
-    acts=`<div class="row" style="margin-top:8px">${bits.join("")}</div>`;
+    acts=`<div class="row" style="margin-top:10px">${bits.join("")}</div>`;
   }
-  return `<article class="step"><div class="top" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${i+1}. ${esc(s.name)}</b><span class="chip ${cls}">${STEP[s.status]}</span></div>
-    <p class="note">Owner: ${esc(s.owner)}${waiting?" · waiting on the client":""}</p>
-    ${s.blocker?`<p class="sub">Blocker: ${esc(s.blocker)}</p>`:""}
+  return `<article class="step"><div class="top"><b>${i+1}. ${esc(s.name)}</b><span class="chip ${cls}">${STEP[s.status]}</span></div>
+    <p class="note">${waiting?"Client's turn":"Your turn"} · ${esc(s.owner==="Client"?"The client":s.owner)}${waiting?" · waiting on the client":""}</p>
+    ${s.blocker?`<p class="sub">Stuck because: ${esc(s.blocker)}</p>`:""}
     ${s.note?`<p class="sub">${esc(s.note)}</p>`:""}
     ${s.waitMsg?`<p class="sub">${esc(s.waitMsg)}</p>`:""}
     ${acts}</article>`;
@@ -459,16 +468,18 @@ function paintDetail(){
   if(D==="loading"){el.innerHTML=`<div class="sk" style="height:18px;width:40%"></div><div class="sk" style="height:120px;margin-top:12px"></div>`;$("detNote").textContent="loading";return}
   if(D==="empty"){el.innerHTML=`<p class="note">Nothing to open.</p>`;$("detNote").textContent="empty";return}
   const a=acct(S.sel);
-  if(!a){el.innerHTML=`<div class="empty"><b>Select an account</b><p class="sub">Open a name to see the five steps and who needs to act next.</p></div>`;$("detNote").textContent="select one";return}
+  if(!a){el.innerHTML=`<div class="empty"><b>Select an account</b><p class="sub">Open a name to see the five steps and whose turn it is.</p></div>`;$("detNote").textContent="select one";return}
   const st=status(a),d=doneCount(a),pct=Math.round(d/a.steps.length*100);
   $("detNote").textContent=d+" of "+a.steps.length;
   const hidden=!match(a)?"<p class=\"note\" id=\"hiddenNote\">Hidden by the current filter. Clear filters to see them in the list.</p>":"";
-  if(S.pending){el.innerHTML=`<p id="acctName" tabindex="-1" style="font-size:22px;margin:0">${esc(a.n)}</p><p class="sub">${d} of ${a.steps.length} steps done</p>${hidden}${sheet(a)}`;return}
+  if(S.pending){el.innerHTML=`<p id="acctName" tabindex="-1" style="font-size:1.4rem;margin:0;font-weight:650">${esc(a.n)}</p><p class="sub">${d} of ${a.steps.length} steps done</p>${hidden}${sheet(a)}`;return}
   const ownOpts=OWNERS.map(o=>`<option${o===a.owner?" selected":""}>${esc(o)}</option>`).join("");
-  const tasks=a.tasks.length?a.tasks.map(t=>`<div class="task"><div><b>${esc(t.title)}</b><p class="note">${esc(t.note)}</p></div>${t.status==="open"?`<button class="btn sm" type="button" data-task="${t.id}">Mark done</button>`:`<span class="chip ok">Done</span>`}</div>`).join(""):`<p class="note">No nudges yet. A nudge stays on this page.</p>`;
-  el.innerHTML=`<p id="acctName" tabindex="-1" style="font-size:22px;margin:0">${esc(a.n)}</p>
+  const tasks=a.tasks.length?a.tasks.map(t=>`<div class="task"><div><b>${esc(t.title)}</b><p class="note">${esc(t.note)}</p></div>${t.status==="open"?`<button class="btn sm" type="button" data-task="${t.id}">Mark done</button>`:`<span class="chip ok">Done</span>`}</div>`).join(""):`<p class="note">No reminders yet. A reminder stays on this page.</p>`;
+  const act=actor(a);
+  el.innerHTML=`<p id="acctName" tabindex="-1" style="font-size:1.4rem;margin:0;font-weight:650">${esc(a.n)}</p>
     <p class="sub" style="margin:4px 0 8px">${esc(a.owner)} · started ${esc(a.started)} · ${a.days} days in this sample</p>
-    <p class="note">${esc(actor(a).who)} acts next. ${esc(actor(a).why)}</p>
+    <p class="turn${act.client?" client":""}" style="margin:0 0 10px">${esc(act.turn)}</p>
+    <p class="note">${esc(act.who==="The client"?"The client acts next.":act.who==="Nobody"?"Nobody is waiting.":act.who+" acts next.")} ${esc(act.why)}</p>
     ${hidden}
     <div class="row"><span class="chip ${chipClass(st)}">${LABELS[st]}</span><span class="chip">${d} of ${a.steps.length} done</span></div>
     <div class="track" style="margin-top:10px" role="img" aria-label="${d} of ${a.steps.length} steps done"><i style="width:${pct}%"></i></div>
@@ -476,7 +487,7 @@ function paintDetail(){
     <p class="note">Next: ${esc(nextStep(a))}</p>
     <div class="sec"><span>Steps</span><span>a person confirms</span></div>
     ${a.steps.map((s,i)=>stepCard(a,s,i)).join("")}
-    <div class="sec"><span>Nudges</span><span>not emails</span></div>
+    <div class="sec"><span>Reminders</span><span>not emails</span></div>
     <div id="tasks">${tasks}</div>
     <div class="sec"><span>Account owner</span></div>
     <div class="row">
@@ -492,8 +503,8 @@ function render(){paintKpis();paintDesk();paintList();paintDetail();
 }
 function summary(){
   const rows=view();
-  const lines=rows.map(a=>"- "+a.n+" · "+LABELS[status(a)]+" · "+doneCount(a)+" of 5 · "+a.owner+" · "+nextStep(a));
-  return ["Berth onboarding · sample data · October 2026 concept","Fictional Fieldnote book. A nudge is a task. Nothing was emailed.","Showing "+rows.length+" of "+S.accounts.length+". Owner="+S.owner+", status="+S.status+", search="+(S.q||"...")+".",...lines].join("\n");
+  const lines=rows.map(a=>"- "+a.n+" · "+LABELS[status(a)]+" · "+doneCount(a)+" of 5 · "+a.owner+" · "+nextStep(a)+" · "+actor(a).turn);
+  return ["Berth onboarding · sample data · October 2026 concept","Fictional Fieldnote book. A reminder is a task. Nothing was emailed.","Showing "+rows.length+" of "+S.accounts.length+". Owner="+S.owner+", status="+S.status+", search="+(S.q||"...")+".",...lines].join("\n");
 }
 async function copyText(text,okMsg){
   try{await navigator.clipboard.writeText(text)}
@@ -506,12 +517,12 @@ function apply(){
   const step=a.steps[i];
   snap();
   if(kind==="done"||kind==="anyway"){step.status="done";step.blocker="";step.note=note;a.note=step.name+" marked done."+(kind==="anyway"?" Out of order.":"");a.note=a.note+" "+note}
-  else if(kind==="block"){step.status="blocked";step.blocker=note;step.note="";a.note="Blocked: "+note}
-  else if(kind==="clear"){step.status="doing";step.blocker="";if(note)step.note=note;a.note="Blocker cleared on "+step.name+"."}
-  else if(kind==="nudge"){a.tasks.unshift({id:"n"+(seq++),title:"Nudge: "+step.name,note,status:"open"});a.note="Nudge saved for "+step.name+"."}
+  else if(kind==="block"){step.status="blocked";step.blocker=note;step.note="";a.note="Stuck: "+note}
+  else if(kind==="clear"){step.status="doing";step.blocker="";if(note)step.note=note;a.note="Stuck reason cleared on "+step.name+"."}
+  else if(kind==="nudge"){a.tasks.unshift({id:"n"+(seq++),title:"Reminder: "+step.name,note,status:"open"});a.note="Reminder saved for "+step.name+"."}
   else if(kind==="move"){const prev=a.owner;a.steps.forEach(s=>{if(s.owner===prev)s.owner=S.nextOwner});a.owner=S.nextOwner;a.note="Moved from "+prev+" to "+a.owner+"."}
   S.pending=null;S.pendingKind=null;S.pendingStep=null;S.draft="";S.anyway=false;render();
-  const msg=kind==="nudge"?"Nudge saved as a task. Nothing was emailed.":kind==="move"?"Moved on the sample book. Nothing was emailed.":"Logged on the sample checklist. Nothing was emailed.";
+  const msg=kind==="nudge"?"Reminder saved as a task. Nothing was emailed.":kind==="move"?"Moved on the sample book. Nothing was emailed.":"Logged on the sample checklist. Nothing was emailed.";
   toast(msg,true);
 }
 async function confirm(){
@@ -554,13 +565,13 @@ $("deskList").addEventListener("click",e=>{
   if(!b)return;
   if(D==="loading"||D==="empty"){toast(D==="loading"?"This is the loading screen. Switch back to Live book to open an account.":"The book is empty. Load the sample book to open an account.");return}
   select(b.dataset.desk);
-  toast(acct(b.dataset.desk).n+" is open. "+actor(acct(b.dataset.desk)).who+" acts next.");
+  toast(acct(b.dataset.desk).n+" is open. "+actor(acct(b.dataset.desk)).turn+".");
 });
 $("detail").addEventListener("click",e=>{
   if(e.target.closest("#cancelBtn")){S.pending=null;S.draft="";paintDetail();toast("Canceled. Nothing was logged.");return}
   if(e.target.closest("#goBtn")){confirm();return}
   const task=e.target.closest("[data-task]");
-  if(task){const a=acct(S.sel);const t=a&&a.tasks.find(x=>x.id===task.dataset.task);if(!t)return;snap();t.status="done";render();toast("Nudge marked done. Nothing was emailed.",true);return}
+  if(task){const a=acct(S.sel);const t=a&&a.tasks.find(x=>x.id===task.dataset.task);if(!t)return;snap();t.status="done";render();toast("Reminder marked done. Nothing was emailed.",true);return}
   if(e.target.closest("#moveBtn")){const a=acct(S.sel);if(!a)return;const v=$("own").value;if(v===a.owner){$("ownErr").hidden=false;return}S.nextOwner=v;openSheet("move");return}
   const act=e.target.closest("[data-act]");if(!act)return;
   const a=acct(S.sel);if(!a)return;
@@ -568,7 +579,7 @@ $("detail").addEventListener("click",e=>{
   if(kind==="own"){snap();step.owner=step.owner==="Client"?a.owner:"Client";render();toast(step.owner==="Client"?"This step now waits on the client.":"This step is back with "+a.owner+".",true);return}
   if(kind==="start"){
     const earlier=earlierOpen(a,i);
-    if(earlier){const msg="Can't start yet. "+earlier.name+" is still open. Finish it first, or mark it done.";if(step.waitMsg===msg){toast("Still blocked. "+earlier.name+" is open, so this step was not started.");return}step.waitMsg=msg;render();toast(msg);return}
+    if(earlier){const msg="Can't start yet. "+earlier.name+" is still open. Finish it first, or mark it done.";if(step.waitMsg===msg){toast("Still waiting. "+earlier.name+" is open, so this step was not started.");return}step.waitMsg=msg;render();toast(msg);return}
     snap();step.waitMsg="";step.status="doing";a.note=step.name+" started.";render();toast("Started. Nothing was emailed.",true);return}
   if(kind==="done"){
     const earlier=earlierOpen(a,i);
